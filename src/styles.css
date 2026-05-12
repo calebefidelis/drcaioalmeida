@@ -64,39 +64,36 @@
 :root {
   --radius: 0.75rem;
   /* Brand palette from draleticiagruber.com.br */
-  --brand-primary: #003388;
-  --brand-bg: #5636d1;
-  --brand-pink: #e2498a;
-  --brand-success: #f78da7;
-  --brand-warning: #fcb900;
-  --brand-error: #ff6900;
-  --brand-link: #abb8c3;
-  --brand-hover: #f8f8f8;
+  /* Brand palette extracted from Dr. Caio Almeida logo */
+  --brand-navy: #0b2a4a;
+  --brand-blue: #1f6fb2;
+  --brand-cyan: #4aa6d9;
+  --brand-soft: #eaf3fb;
 
-  --background: #5636d1;
-  --foreground: #e2498a;
+  --background: #0b2a4a;
+  --foreground: #ffffff;
   --card: #ffffff;
-  --card-foreground: #003388;
+  --card-foreground: #0b2a4a;
   --popover: #ffffff;
-  --popover-foreground: #003388;
-  --primary: #003388;
+  --popover-foreground: #0b2a4a;
+  --primary: #0b2a4a;
   --primary-foreground: #ffffff;
-  --secondary: #e2498a;
-  --secondary-foreground: #ffffff;
-  --muted: #f8f8f8;
-  --muted-foreground: #003388;
+  --secondary: #4aa6d9;
+  --secondary-foreground: #0b2a4a;
+  --muted: #eaf3fb;
+  --muted-foreground: #0b2a4a;
   --accent: #ffffff;
-  --accent-foreground: #003388;
+  --accent-foreground: #0b2a4a;
   --destructive: #cf2e2e;
   --destructive-foreground: #ffffff;
-  --border: #f1f1f1;
-  --input: #f1f1f1;
-  --ring: #003388;
+  --border: #d6e4f0;
+  --input: #d6e4f0;
+  --ring: #1f6fb2;
 
-  --gradient-hero: linear-gradient(135deg, #5636d1 0%, #003388 100%);
-  --gradient-accent: linear-gradient(135deg, #e2498a 0%, #f78da7 100%);
-  --shadow-soft: 0 20px 60px -20px rgba(0, 51, 136, 0.45);
-  --shadow-glow: 0 0 40px -10px rgba(226, 73, 138, 0.55);
+  --gradient-hero: linear-gradient(135deg, #0b2a4a 0%, #1f6fb2 100%);
+  --gradient-accent: linear-gradient(135deg, #4aa6d9 0%, #1f6fb2 100%);
+  --shadow-soft: 0 20px 60px -20px rgba(11, 42, 74, 0.55);
+  --shadow-glow: 0 0 40px -10px rgba(74, 166, 217, 0.55);
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
