@@ -1,26 +1,204 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Sparkles, Heart, Stethoscope, Smile, MapPin, Phone, Instagram } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import dra from "@/assets/dra-leticia.jpg";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Dra. Letícia Gruber — Odontologia com alma" },
+      {
+        name: "description",
+        content:
+          "Mais do que dentes, eu cuido de histórias. Odontologia humanizada com a Dra. Letícia Gruber — CRO-MG 76160.",
+      },
+      { property: "og:title", content: "Dra. Letícia Gruber — Odontologia com alma" },
+      {
+        property: "og:description",
+        content: "Uma jornada de confiança, conforto e resultados que refletem no seu sorriso.",
+      },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+const WHATSAPP =
+  "https://wa.me/5531975596728?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o%20com%20a%20Dra.%20Let%C3%ADcia%20Gruber.";
+
+const services = [
+  { icon: Smile, title: "Estética do sorriso", desc: "Lentes, clareamento e harmonização que valorizam sua naturalidade." },
+  { icon: Sparkles, title: "Reabilitação oral", desc: "Devolvendo função, conforto e autoestima com técnica e cuidado." },
+  { icon: Heart, title: "Odontologia humanizada", desc: "Acolhimento em cada etapa — do primeiro contato ao pós-tratamento." },
+  { icon: Stethoscope, title: "Avaliação personalizada", desc: "Plano de tratamento desenhado para a sua história e seus objetivos." },
+];
 
 function Index() {
-  return <PlaceholderIndex />;
+  return (
+    <div className="min-h-screen bg-background text-accent">
+      {/* Nav */}
+      <header className="absolute top-0 left-0 right-0 z-20">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+          <a href="#top" className="font-serif text-xl tracking-wide text-accent">
+            Dra. Letícia <span className="text-secondary">Gruber</span>
+          </a>
+          <nav className="hidden items-center gap-8 text-sm text-accent/80 md:flex">
+            <a href="#sobre" className="transition-colors hover:text-accent">Sobre</a>
+            <a href="#servicos" className="transition-colors hover:text-accent">Serviços</a>
+            <a href="#contato" className="transition-colors hover:text-accent">Contato</a>
+          </nav>
+          <Button asChild variant="secondary" className="rounded-full">
+            <a href={WHATSAPP} target="_blank" rel="noreferrer">Agendar</a>
+          </Button>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section id="top" className="relative overflow-hidden">
+        <div
+          className="absolute inset-0 -z-10"
+          style={{ background: "var(--gradient-hero)" }}
+          aria-hidden
+        />
+        <div
+          className="absolute -top-40 -right-32 -z-10 h-[480px] w-[480px] rounded-full opacity-50 blur-3xl"
+          style={{ background: "var(--gradient-accent)" }}
+          aria-hidden
+        />
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-40 md:grid-cols-2 md:pt-48">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-accent backdrop-blur">
+              <Sparkles className="h-3.5 w-3.5" /> CRO-MG 76160
+            </span>
+            <h1 className="mt-6 font-serif text-5xl leading-[1.05] text-accent md:text-6xl">
+              Mais do que dentes,
+              <br />
+              <span className="text-secondary">eu cuido de histórias.</span>
+            </h1>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-accent/80">
+              Muito além do tratamento, ofereço uma jornada de confiança, conforto e
+              resultados que vão refletir no seu sorriso e na sua vida.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Button asChild size="lg" variant="secondary" className="rounded-full px-8 shadow-[var(--shadow-glow)]">
+                <a href={WHATSAPP} target="_blank" rel="noreferrer">Agende sua avaliação</a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="rounded-full border-accent/40 bg-transparent px-8 text-accent hover:bg-accent hover:text-primary">
+                <a href="#sobre">Conheça meu trabalho</a>
+              </Button>
+            </div>
+          </div>
+          <div className="relative">
+            <div className="absolute -inset-4 rounded-[2rem] opacity-70 blur-2xl" style={{ background: "var(--gradient-accent)" }} aria-hidden />
+            <img
+              src={dra}
+              alt="Dra. Letícia Gruber, dentista"
+              width={1024}
+              height={1280}
+              className="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-[var(--shadow-soft)]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Sobre */}
+      <section id="sobre" className="bg-accent text-primary">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-5">
+          <div className="md:col-span-2">
+            <p className="text-sm uppercase tracking-[0.25em] text-secondary">Sobre</p>
+            <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
+              Conheça a Dra. Letícia Gruber
+            </h2>
+          </div>
+          <div className="space-y-5 text-base leading-relaxed text-primary/80 md:col-span-3">
+            <p>
+              Nascida em Belo Horizonte e criada em Nova União – MG, carrego comigo muito
+              mais do que diplomas: histórias, raízes e valores que moldaram minha forma
+              de cuidar das pessoas.
+            </p>
+            <p>
+              Minha avó Gercina, mulher forte e generosa, foi minha maior inspiração. Ela
+              me ensinou que ajudar o outro é um gesto poderoso — mesmo quando se tem
+              pouco.
+            </p>
+            <p className="font-medium text-primary">
+              Cuidar de sorrisos, pra mim, é também cuidar de histórias. E é com esse
+              propósito que atuo: com técnica, sim — mas, principalmente, com alma.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Serviços */}
+      <section id="servicos" className="relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <div className="max-w-2xl">
+            <p className="text-sm uppercase tracking-[0.25em] text-secondary">Atendimento</p>
+            <h2 className="mt-3 font-serif text-4xl text-accent md:text-5xl">
+              Cuidado completo para o seu sorriso
+            </h2>
+          </div>
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map(({ icon: Icon, title, desc }) => (
+              <article
+                key={title}
+                className="group rounded-2xl border border-accent/15 bg-accent/5 p-7 backdrop-blur transition-[var(--transition-smooth)] hover:-translate-y-1 hover:border-secondary/60 hover:bg-accent/10"
+              >
+                <div
+                  className="flex h-12 w-12 items-center justify-center rounded-xl text-accent shadow-[var(--shadow-glow)]"
+                  style={{ background: "var(--gradient-accent)" }}
+                >
+                  <Icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-5 font-serif text-xl text-accent">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-accent/75">{desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA / Contato */}
+      <section id="contato" className="bg-accent text-primary">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <div
+            className="overflow-hidden rounded-3xl px-8 py-14 text-accent shadow-[var(--shadow-soft)] md:px-14 md:py-20"
+            style={{ background: "var(--gradient-hero)" }}
+          >
+            <div className="grid gap-10 md:grid-cols-2 md:items-center">
+              <div>
+                <h2 className="font-serif text-4xl leading-tight md:text-5xl">
+                  Vamos cuidar do seu sorriso <span className="text-secondary">juntos?</span>
+                </h2>
+                <p className="mt-4 max-w-md text-accent/80">
+                  Agende uma avaliação e descubra um atendimento que une técnica, escuta e
+                  acolhimento.
+                </p>
+                <Button asChild size="lg" variant="secondary" className="mt-8 rounded-full px-8">
+                  <a href={WHATSAPP} target="_blank" rel="noreferrer">Falar no WhatsApp</a>
+                </Button>
+              </div>
+              <ul className="space-y-4 text-accent/90">
+                <li className="flex items-start gap-3">
+                  <Phone className="mt-1 h-5 w-5 text-secondary" />
+                  <span>(31) 97559-6728</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <MapPin className="mt-1 h-5 w-5 text-secondary" />
+                  <span>Belo Horizonte, MG</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Instagram className="mt-1 h-5 w-5 text-secondary" />
+                  <span>@draleticiagruber</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-primary py-8 text-center text-sm text-accent/70">
+        © {new Date().getFullYear()} Dra. Letícia Gruber · CRO-MG 76160
+      </footer>
+    </div>
+  );
 }
