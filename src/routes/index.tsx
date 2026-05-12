@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 });
 
 const WHATSAPP =
-  "https://wa.me/5531975596728?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Caio%20Almeida.";
+  "https://wa.me/5581993963949?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Caio%20Almeida.";
 
 const services = [
   { icon: Smile, title: "Estética do sorriso", desc: "Lentes, clareamento e harmonização que valorizam sua naturalidade." },
@@ -183,11 +183,11 @@ function Index() {
               <ul className="space-y-4 text-accent/90">
                 <li className="flex items-start gap-3">
                   <Phone className="mt-1 h-5 w-5 text-secondary" />
-                  <span>(31) 97559-6728</span>
+                  <span>(81) 99396-3949</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-1 h-5 w-5 text-secondary" />
-                  <span>Belo Horizonte, MG</span>
+                  <span>Centro, Catende - PE, 55400-000</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Instagram className="mt-1 h-5 w-5 text-secondary" />
