@@ -199,8 +199,54 @@ function Index() {
         </div>
       </section>
 
-      <footer className="bg-primary py-8 text-center text-sm text-accent/70">
-        © {new Date().getFullYear()} Consultório Dr. Caio Almeida · Mais que um dentista, um amigo
+      <footer className="bg-primary text-accent/80">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
+          <div>
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="Dr. Caio Almeida" width={44} height={44} className="h-11 w-11 rounded-full bg-accent p-1" />
+              <span className="font-serif text-lg text-accent">
+                Dr. Caio <span className="text-secondary">Almeida</span>
+              </span>
+            </div>
+            <p className="mt-4 max-w-xs text-sm text-accent/70">
+              Mais que um dentista, um amigo. Odontologia humanizada em Catende — PE.
+            </p>
+          </div>
+          <div className="text-sm">
+            <h3 className="font-serif text-base text-accent">Contato</h3>
+            <ul className="mt-4 space-y-2 text-accent/70">
+              <li>(81) 99396-3949</li>
+              <li>Centro, Catende - PE, 55400-000</li>
+              <li>@drcaioalmeida</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-serif text-base text-accent">Como chegar</h3>
+            <a
+              href="https://www.google.com/maps/place/Clinica+Odontologico+Dr+Caio/data=!4m2!3m1!1s0x0:0xaf7c6dd10d3d10c3?sa=X&ved=1t:2428&ictx=111"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 block overflow-hidden rounded-2xl border border-accent/15 shadow-[var(--shadow-soft)] transition-[var(--transition-smooth)] hover:border-secondary/60"
+            >
+              <iframe
+                title="Clínica Odontológica Dr. Caio — Google Maps"
+                src="https://www.google.com/maps?q=Clinica+Odontologico+Dr+Caio+Catende+PE&output=embed"
+                width="100%"
+                height="180"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block h-44 w-full border-0"
+              />
+              <span className="flex items-center justify-between gap-2 bg-accent/5 px-4 py-2 text-xs text-accent/80">
+                Abrir no Google Maps
+                <MapPin className="h-3.5 w-3.5 text-secondary" />
+              </span>
+            </a>
+          </div>
+        </div>
+        <div className="border-t border-accent/10 py-5 text-center text-xs text-accent/60">
+          © {new Date().getFullYear()} Consultório Dr. Caio Almeida · Mais que um dentista, um amigo
+        </div>
       </footer>
     </div>
   );
