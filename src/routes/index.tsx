@@ -1,18 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Sparkles, Heart, Stethoscope, Smile, MapPin, Phone, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import dra from "@/assets/dra-leticia.jpg";
+import drCaio from "@/assets/dr-caio.jpg";
+import logo from "@/assets/logo-caio.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dra. Letícia Gruber — Odontologia com alma" },
+      { title: "Consultório Dr. Caio Almeida — Mais que um dentista, um amigo" },
       {
         name: "description",
         content:
-          "Mais do que dentes, eu cuido de histórias. Odontologia humanizada com a Dra. Letícia Gruber — CRO-MG 76160.",
+          "Odontologia humanizada com o Dr. Caio Almeida. Mais que um dentista, um amigo — cuidado, técnica e acolhimento em cada atendimento.",
       },
-      { property: "og:title", content: "Dra. Letícia Gruber — Odontologia com alma" },
+      { property: "og:title", content: "Consultório Dr. Caio Almeida" },
       {
         property: "og:description",
         content: "Uma jornada de confiança, conforto e resultados que refletem no seu sorriso.",
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/")({
 });
 
 const WHATSAPP =
-  "https://wa.me/5531975596728?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o%20com%20a%20Dra.%20Let%C3%ADcia%20Gruber.";
+  "https://wa.me/5531975596728?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Caio%20Almeida.";
 
 const services = [
   { icon: Smile, title: "Estética do sorriso", desc: "Lentes, clareamento e harmonização que valorizam sua naturalidade." },
@@ -38,8 +39,11 @@ function Index() {
       {/* Nav */}
       <header className="absolute top-0 left-0 right-0 z-20">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-          <a href="#top" className="font-serif text-xl tracking-wide text-accent">
-            Dra. Letícia <span className="text-secondary">Gruber</span>
+          <a href="#top" className="flex items-center gap-3 text-accent">
+            <img src={logo} alt="Dr. Caio Almeida" width={44} height={44} className="h-11 w-11 rounded-full bg-accent p-1" />
+            <span className="font-serif text-xl tracking-wide">
+              Dr. Caio <span className="text-secondary">Almeida</span>
+            </span>
           </a>
           <nav className="hidden items-center gap-8 text-sm text-accent/80 md:flex">
             <a href="#sobre" className="transition-colors hover:text-accent">Sobre</a>
@@ -67,31 +71,31 @@ function Index() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-40 md:grid-cols-2 md:pt-48">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-accent backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" /> CRO-MG 76160
+              <Sparkles className="h-3.5 w-3.5" /> Consultório Odontológico
             </span>
             <h1 className="mt-6 font-serif text-5xl leading-[1.05] text-accent md:text-6xl">
-              Mais do que dentes,
+              Mais que um dentista,
               <br />
-              <span className="text-secondary">eu cuido de histórias.</span>
+              <span className="text-secondary">um amigo.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-accent/80">
-              Muito além do tratamento, ofereço uma jornada de confiança, conforto e
-              resultados que vão refletir no seu sorriso e na sua vida.
+              No consultório do Dr. Caio Almeida, cada paciente é recebido com confiança,
+              conforto e um cuidado que vai muito além do sorriso.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Button asChild size="lg" variant="secondary" className="rounded-full px-8 shadow-[var(--shadow-glow)]">
                 <a href={WHATSAPP} target="_blank" rel="noreferrer">Agende sua avaliação</a>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-full border-accent/40 bg-transparent px-8 text-accent hover:bg-accent hover:text-primary">
-                <a href="#sobre">Conheça meu trabalho</a>
+                <a href="#sobre">Conheça o consultório</a>
               </Button>
             </div>
           </div>
           <div className="relative">
             <div className="absolute -inset-4 rounded-[2rem] opacity-70 blur-2xl" style={{ background: "var(--gradient-accent)" }} aria-hidden />
             <img
-              src={dra}
-              alt="Dra. Letícia Gruber, dentista"
+              src={drCaio}
+              alt="Dr. Caio Almeida, dentista"
               width={1024}
               height={1280}
               className="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-[var(--shadow-soft)]"
@@ -106,23 +110,22 @@ function Index() {
           <div className="md:col-span-2">
             <p className="text-sm uppercase tracking-[0.25em] text-secondary">Sobre</p>
             <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
-              Conheça a Dra. Letícia Gruber
+              Conheça o Dr. Caio Almeida
             </h2>
           </div>
           <div className="space-y-5 text-base leading-relaxed text-primary/80 md:col-span-3">
             <p>
-              Nascida em Belo Horizonte e criada em Nova União – MG, carrego comigo muito
-              mais do que diplomas: histórias, raízes e valores que moldaram minha forma
-              de cuidar das pessoas.
+              Apaixonado por odontologia desde cedo, o Dr. Caio Almeida construiu um
+              consultório onde cada detalhe é pensado para o bem-estar do paciente —
+              do primeiro atendimento ao acompanhamento contínuo.
             </p>
             <p>
-              Minha avó Gercina, mulher forte e generosa, foi minha maior inspiração. Ela
-              me ensinou que ajudar o outro é um gesto poderoso — mesmo quando se tem
-              pouco.
+              Une experiência clínica, tecnologia e uma escuta atenta para entender as
+              necessidades de cada pessoa que passa pela cadeira.
             </p>
             <p className="font-medium text-primary">
-              Cuidar de sorrisos, pra mim, é também cuidar de histórias. E é com esse
-              propósito que atuo: com técnica, sim — mas, principalmente, com alma.
+              Mais que um dentista, um amigo. É assim que ele acredita que se cuida de
+              um sorriso: com técnica, confiança e proximidade.
             </p>
           </div>
         </div>
@@ -188,7 +191,7 @@ function Index() {
                 </li>
                 <li className="flex items-start gap-3">
                   <Instagram className="mt-1 h-5 w-5 text-secondary" />
-                  <span>@draleticiagruber</span>
+                  <span>@drcaioalmeida</span>
                 </li>
               </ul>
             </div>
@@ -197,7 +200,7 @@ function Index() {
       </section>
 
       <footer className="bg-primary py-8 text-center text-sm text-accent/70">
-        © {new Date().getFullYear()} Dra. Letícia Gruber · CRO-MG 76160
+        © {new Date().getFullYear()} Consultório Dr. Caio Almeida · Mais que um dentista, um amigo
       </footer>
     </div>
   );
