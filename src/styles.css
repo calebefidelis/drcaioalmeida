@@ -62,26 +62,42 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --radius: 0.75rem;
+  /* Brand palette from draleticiagruber.com.br */
+  --brand-primary: #003388;
+  --brand-bg: #5636d1;
+  --brand-pink: #e2498a;
+  --brand-success: #f78da7;
+  --brand-warning: #fcb900;
+  --brand-error: #ff6900;
+  --brand-link: #abb8c3;
+  --brand-hover: #f8f8f8;
+
+  --background: #5636d1;
+  --foreground: #e2498a;
+  --card: #ffffff;
+  --card-foreground: #003388;
+  --popover: #ffffff;
+  --popover-foreground: #003388;
+  --primary: #003388;
+  --primary-foreground: #ffffff;
+  --secondary: #e2498a;
+  --secondary-foreground: #ffffff;
+  --muted: #f8f8f8;
+  --muted-foreground: #003388;
+  --accent: #ffffff;
+  --accent-foreground: #003388;
+  --destructive: #cf2e2e;
+  --destructive-foreground: #ffffff;
+  --border: #f1f1f1;
+  --input: #f1f1f1;
+  --ring: #003388;
+
+  --gradient-hero: linear-gradient(135deg, #5636d1 0%, #003388 100%);
+  --gradient-accent: linear-gradient(135deg, #e2498a 0%, #f78da7 100%);
+  --shadow-soft: 0 20px 60px -20px rgba(0, 51, 136, 0.45);
+  --shadow-glow: 0 0 40px -10px rgba(226, 73, 138, 0.55);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
