@@ -126,6 +126,14 @@ function Agendar() {
       toast.error(error?.message ?? "Erro ao agendar");
       return;
     }
+    try {
+      sessionStorage.setItem(`appt:${data.id}`, JSON.stringify({
+        service_name: service.name,
+        patient_name: parsed.data.name,
+        starts_at: starts.toISOString(),
+        ends_at: ends.toISOString(),
+      }));
+    } catch {}
     navigate({ to: "/agendamento/$id", params: { id: data.id } });
   };
 
