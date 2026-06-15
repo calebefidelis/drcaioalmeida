@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Sparkles, Heart, Stethoscope, Smile, MapPin, Phone, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import drCaio from "@/assets/dr-caio.jpg";
@@ -51,7 +51,7 @@ function Index() {
             <a href="#contato" className="transition-colors hover:text-accent">Contato</a>
           </nav>
           <Button asChild variant="secondary" className="rounded-full">
-            <a href={WHATSAPP} target="_blank" rel="noreferrer">Agendar</a>
+            <Link to="/agendar">Agendar</Link>
           </Button>
         </div>
       </header>
@@ -84,7 +84,7 @@ function Index() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Button asChild size="lg" variant="secondary" className="rounded-full px-8 shadow-[var(--shadow-glow)]">
-                <a href={WHATSAPP} target="_blank" rel="noreferrer">Agende sua avaliação</a>
+                <Link to="/agendar">Agende sua avaliação</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-full border-accent/40 bg-transparent px-8 text-accent hover:bg-accent hover:text-primary">
                 <a href="#sobre">Conheça o consultório</a>
@@ -177,7 +177,10 @@ function Index() {
                   acolhimento.
                 </p>
                 <Button asChild size="lg" variant="secondary" className="mt-8 rounded-full px-8">
-                  <a href={WHATSAPP} target="_blank" rel="noreferrer">Falar no WhatsApp</a>
+                  <Link to="/agendar">Agendar online</Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="mt-8 ml-3 rounded-full border-accent/40 bg-transparent px-8 text-accent hover:bg-accent hover:text-primary">
+                  <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
                 </Button>
               </div>
               <ul className="space-y-4 text-accent/90">
