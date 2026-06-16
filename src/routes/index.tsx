@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Sparkles, Heart, Stethoscope, Smile, MapPin, Phone, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import BlurText from "@/components/BlurText";
 import drCaio from "@/assets/dr-caio.jpg";
 import logo from "@/assets/logo-caio.png";
 
@@ -73,15 +74,16 @@ function Index() {
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-accent backdrop-blur">
               <Sparkles className="h-3.5 w-3.5" /> Consultório Odontológico
             </span>
-            <h1 className="mt-6 font-serif text-5xl leading-[1.05] text-accent md:text-6xl">
-              Mais que um dentista,
-              <br />
-              <span className="text-secondary">um amigo.</span>
+            <h1 className="mt-6 font-sans text-4xl font-bold leading-[1.05] tracking-tight text-accent sm:text-5xl md:text-6xl lg:text-7xl">
+              <BlurText as="span" text="Mais que um dentista," className="block" />
+              <BlurText as="span" text="um amigo." className="block text-secondary" delay={140} />
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-accent/80">
-              No consultório do Dr. Caio Almeida, cada paciente é recebido com confiança,
-              conforto e um cuidado que vai muito além do sorriso.
-            </p>
+            <BlurText
+              as="p"
+              text="No consultório do Dr. Caio Almeida, cada paciente é recebido com confiança, conforto e um cuidado que vai muito além do sorriso."
+              className="mt-6 block max-w-lg text-base font-light leading-relaxed text-accent/85 sm:text-lg"
+              delay={40}
+            />
             <div className="mt-10 flex flex-wrap gap-4">
               <Button asChild size="lg" variant="secondary" className="rounded-full px-8 shadow-[var(--shadow-glow)]">
                 <Link to="/agendar">Agende sua avaliação</Link>
@@ -108,25 +110,15 @@ function Index() {
       <section id="sobre" className="bg-accent text-primary">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-5">
           <div className="md:col-span-2">
-            <p className="text-sm uppercase tracking-[0.25em] text-secondary">Sobre</p>
-            <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
-              Conheça o Dr. Caio Almeida
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary sm:text-sm">Sobre</p>
+            <h2 className="mt-3 font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+              <BlurText as="span" text="Conheça o Dr. Caio Almeida" />
             </h2>
           </div>
-          <div className="space-y-5 text-base leading-relaxed text-primary/80 md:col-span-3">
-            <p>
-              Apaixonado por odontologia desde cedo, o Dr. Caio Almeida construiu um
-              consultório onde cada detalhe é pensado para o bem-estar do paciente —
-              do primeiro atendimento ao acompanhamento contínuo.
-            </p>
-            <p>
-              Une experiência clínica, tecnologia e uma escuta atenta para entender as
-              necessidades de cada pessoa que passa pela cadeira.
-            </p>
-            <p className="font-medium text-primary">
-              Mais que um dentista, um amigo. É assim que ele acredita que se cuida de
-              um sorriso: com técnica, confiança e proximidade.
-            </p>
+          <div className="space-y-5 text-base font-light leading-relaxed text-primary/80 sm:text-lg md:col-span-3">
+            <BlurText as="p" text="Apaixonado por odontologia desde cedo, o Dr. Caio Almeida construiu um consultório onde cada detalhe é pensado para o bem-estar do paciente — do primeiro atendimento ao acompanhamento contínuo." delay={25} />
+            <BlurText as="p" text="Une experiência clínica, tecnologia e uma escuta atenta para entender as necessidades de cada pessoa que passa pela cadeira." delay={25} />
+            <BlurText as="p" text="Mais que um dentista, um amigo. É assim que ele acredita que se cuida de um sorriso: com técnica, confiança e proximidade." className="font-semibold text-primary" delay={25} />
           </div>
         </div>
       </section>
@@ -135,9 +127,9 @@ function Index() {
       <section id="servicos" className="relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
         <div className="mx-auto max-w-6xl px-6 py-24">
           <div className="max-w-2xl">
-            <p className="text-sm uppercase tracking-[0.25em] text-secondary">Atendimento</p>
-            <h2 className="mt-3 font-serif text-4xl text-accent md:text-5xl">
-              Cuidado completo para o seu sorriso
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary sm:text-sm">Atendimento</p>
+            <h2 className="mt-3 font-sans text-3xl font-bold leading-tight tracking-tight text-accent sm:text-4xl md:text-5xl">
+              <BlurText as="span" text="Cuidado completo para o seu sorriso" />
             </h2>
           </div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -152,8 +144,8 @@ function Index() {
                 >
                   <Icon className="h-6 w-6" />
                 </div>
-                <h3 className="mt-5 font-serif text-xl text-accent">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-accent/75">{desc}</p>
+                <h3 className="mt-5 font-sans text-lg font-semibold text-accent sm:text-xl">{title}</h3>
+                <p className="mt-2 text-sm font-light leading-relaxed text-accent/75">{desc}</p>
               </article>
             ))}
           </div>
@@ -169,13 +161,16 @@ function Index() {
           >
             <div className="grid gap-10 md:grid-cols-2 md:items-center">
               <div>
-                <h2 className="font-serif text-4xl leading-tight md:text-5xl">
-                  Vamos cuidar do seu sorriso <span className="text-secondary">juntos?</span>
+                <h2 className="font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+                  <BlurText as="span" text="Vamos cuidar do seu sorriso" />{" "}
+                  <BlurText as="span" text="juntos?" className="text-secondary" delay={140} />
                 </h2>
-                <p className="mt-4 max-w-md text-accent/80">
-                  Agende uma avaliação e descubra um atendimento que une técnica, escuta e
-                  acolhimento.
-                </p>
+                <BlurText
+                  as="p"
+                  text="Agende uma avaliação e descubra um atendimento que une técnica, escuta e acolhimento."
+                  className="mt-4 block max-w-md font-light text-accent/80"
+                  delay={30}
+                />
                 <Button asChild size="lg" variant="secondary" className="mt-8 rounded-full px-8">
                   <Link to="/agendar">Agendar online</Link>
                 </Button>
