@@ -194,3 +194,13 @@ html.lenis, html.lenis body {
 a[href*="lovable.dev"][target="_blank"] {
   display: none !important;
 }
+
+/* Floating nav glass */
+.floating-nav-glass {
+  background: linear-gradient(135deg, rgba(11, 42, 74, 0.65) 0%, rgba(11, 42, 74, 0.45) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 10px 30px -10px rgba(11, 42, 74, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
