@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Sparkles, Heart, Stethoscope, Smile, MapPin, Phone, Instagram, Star, Users, CalendarCheck, ClipboardList, ShieldCheck, GraduationCap, Award, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import BlurText from "@/components/BlurText";
+import { FloatingNav, defaultNavItems } from "@/components/FloatingNav";
 import drCaio from "@/assets/dr-caio.jpg";
 import logo from "@/assets/logo-caio.png";
 
@@ -49,6 +50,7 @@ const steps = [
 function Index() {
   return (
     <div className="min-h-screen bg-background text-accent">
+      <FloatingNav navItems={defaultNavItems} ctaLabel="Agendar avaliação" ctaTo="/agendar" />
       {/* Nav */}
       <header className="absolute top-0 left-0 right-0 z-20">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
