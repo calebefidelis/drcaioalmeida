@@ -153,7 +153,7 @@ function Index() {
       </section>
 
       {/* CTA / Contato */}
-      <section id="contato" className="relative z-10 -mt-8 rounded-t-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem]">
+      <section id="contato" className="relative z-10 -mt-8 rounded-t-[2.5rem] rounded-b-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem] md:rounded-b-[3rem]">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <div
             className="overflow-hidden rounded-3xl px-8 py-14 text-accent shadow-[var(--shadow-soft)] md:px-14 md:py-20"
@@ -197,7 +197,7 @@ function Index() {
         </div>
       </section>
 
-      <footer className="relative z-10 -mt-8 rounded-t-[2.5rem] bg-primary text-accent/80 md:-mt-12 md:rounded-t-[3rem]">
+      <footer className="relative bg-primary text-accent/80">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
