@@ -323,11 +323,10 @@ function Index() {
       {/* CTA / Contato */}
       <section id="contato" className="relative z-10 -mt-8 rounded-t-[2.5rem] rounded-b-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem] md:rounded-b-[3rem]">
         <div className="mx-auto max-w-6xl px-6 py-24">
-          <div className="premium-card shadow-[var(--shadow-soft)]">
-            <div
-              className="premium-inner overflow-hidden px-8 py-14 text-accent md:px-14 md:py-20"
-              style={{ background: "var(--gradient-hero)" }}
-            >
+          <div className="premium-cta shadow-[var(--shadow-soft)]">
+            <div className="border-animation-container" aria-hidden />
+            <div className="rotating-border" aria-hidden />
+            <div className="premium-cta-inner px-8 py-14 text-accent md:px-14 md:py-20">
             <div className="grid gap-10 md:grid-cols-2 md:items-center">
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-accent">
@@ -343,12 +342,22 @@ function Index() {
                   className="mt-4 block max-w-md font-light text-accent/80"
                   delay={30}
                 />
-                <Button asChild size="lg" variant="secondary" className="mt-8 rounded-full px-8">
-                  <Link to="/agendar">Ver horários disponíveis</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="mt-8 ml-3 rounded-full border-accent/40 bg-transparent px-8 text-accent hover:bg-accent hover:text-primary">
-                  <a href={WHATSAPP} target="_blank" rel="noreferrer">Chamar no WhatsApp</a>
-                </Button>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Link to="/agendar" className="aura-button">
+                    <span className="shimmer-container"><span className="shimmer-gradient" /></span>
+                    <span className="fundo-white" />
+                    <span className="shimmer-onda" />
+                    <span className="wrapper-icones">
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
+                    <span className="texto-principal">Ver horários disponíveis</span>
+                    <span className="texto-hover">Vamos começar?</span>
+                    <span className="bottom-glow" />
+                  </Link>
+                  <Button asChild size="lg" variant="outline" className="rounded-full border-accent/40 bg-transparent px-8 text-accent hover:bg-accent hover:text-primary">
+                    <a href={WHATSAPP} target="_blank" rel="noreferrer">Chamar no WhatsApp</a>
+                  </Button>
+                </div>
               </div>
               <ul className="space-y-4 text-accent/90">
                 <li className="flex items-start gap-3">
