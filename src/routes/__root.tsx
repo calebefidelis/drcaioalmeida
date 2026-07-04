@@ -74,14 +74,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Consultório Dr. Caio Almeida — Mais que um dentista, um amigo" },
+      { name: "description", content: "Odontologia humanizada com o Dr. Caio Almeida. Mais que um dentista, um amigo — cuidado, técnica e acolhimento em cada atendimento." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Consultório Dr. Caio Almeida — Mais que um dentista, um amigo" },
+      { property: "og:description", content: "Odontologia humanizada com o Dr. Caio Almeida. Mais que um dentista, um amigo — cuidado, técnica e acolhimento em cada atendimento." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Consultório Dr. Caio Almeida — Mais que um dentista, um amigo" },
+      { name: "twitter:description", content: "Odontologia humanizada com o Dr. Caio Almeida. Mais que um dentista, um amigo — cuidado, técnica e acolhimento em cada atendimento." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/84666170-0b29-493a-b751-4ae42b05ea51/id-preview-85405857--542f970a-aa4d-47fd-b086-f23c1b177fcf.lovable.app-1781626169346.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/84666170-0b29-493a-b751-4ae42b05ea51/id-preview-85405857--542f970a-aa4d-47fd-b086-f23c1b177fcf.lovable.app-1781626169346.png" },
     ],
     links: [
       {
