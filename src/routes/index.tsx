@@ -315,10 +315,11 @@ function Index() {
       {/* CTA / Contato */}
       <section id="contato" className="relative z-10 -mt-8 rounded-t-[2.5rem] rounded-b-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem] md:rounded-b-[3rem]">
         <div className="mx-auto max-w-6xl px-6 py-24">
-          <div
-            className="overflow-hidden rounded-3xl px-8 py-14 text-accent shadow-[var(--shadow-soft)] md:px-14 md:py-20"
-            style={{ background: "var(--gradient-hero)" }}
-          >
+          <div className="premium-card shadow-[var(--shadow-soft)]">
+            <div
+              className="premium-inner overflow-hidden px-8 py-14 text-accent md:px-14 md:py-20"
+              style={{ background: "var(--gradient-hero)" }}
+            >
             <div className="grid gap-10 md:grid-cols-2 md:items-center">
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-accent">
@@ -355,6 +356,7 @@ function Index() {
                   <span>@drcaioalmeida</span>
                 </li>
               </ul>
+            </div>
             </div>
           </div>
         </div>
