@@ -278,3 +278,182 @@ a[href*="lovable.dev"][target="_blank"] {
   animation-duration: 14s;
 }
 .wave-divider .shape-white { z-index: 3; }
+
+/* ============ Premium CTA card (aura + rotating border) ============ */
+@keyframes premium-rotate-border {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes premium-rotate-gradient {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes premium-shinery {
+  0%, 100% { left: -20%; opacity: 0; }
+  20% { opacity: 1; }
+  48% { left: 140%; opacity: 1; }
+  51% { opacity: 0; }
+}
+
+.premium-cta {
+  position: relative;
+  isolation: isolate;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.premium-cta .border-animation-container {
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  background-image: linear-gradient(0deg, hsl(190, 100%, 95%) -50%, hsl(210, 40%, 30%) 100%);
+  border-radius: 1rem;
+}
+.premium-cta .rotating-border {
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transform-origin: left;
+  width: 200%;
+  height: 12rem;
+  background-image: linear-gradient(0deg, hsla(190, 100%, 90%, 0) 0%, hsl(190, 100%, 70%) 40%, hsl(200, 100%, 80%) 60%, hsla(210, 40%, 30%, 0) 100%);
+  animation: premium-rotate-border 8s linear infinite;
+}
+.premium-cta .premium-cta-inner {
+  position: relative;
+  z-index: 2;
+  margin: 2px;
+  border-radius: calc(1rem - 2px);
+  overflow: hidden;
+  background: linear-gradient(160deg, #0b2a4a 0%, #1e3a8a 60%, #0b2a4a 100%);
+}
+
+/* Aura button */
+.aura-button {
+  --speed: 4s;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 220px;
+  padding: 0 24px;
+  border-radius: 20px;
+  background: #A9DDF7;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  clip-path: inset(0 round 20px);
+  font-family: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  border: 0;
+  cursor: pointer;
+}
+.aura-button:hover {
+  --speed: 2.2s;
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px -5px rgba(169, 221, 247, 0.4);
+}
+.aura-button .shimmer-container {
+  position: absolute;
+  inset: -200%;
+  width: 400%;
+  height: 400%;
+  animation: premium-rotate-gradient var(--speed) linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+.aura-button .shimmer-gradient {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 225deg, transparent 0%, rgba(255, 255, 255, 0.8) 10%, transparent 20%);
+}
+.aura-button .shimmer-onda {
+  background: linear-gradient(10deg, #D1D2EA 12.81%, rgba(209, 210, 234, 0) 66.66%);
+  mix-blend-mode: overlay;
+  width: 90px;
+  height: 150%;
+  position: absolute;
+  top: -25%;
+  transform: translateX(-50%) skew(-25deg);
+  pointer-events: none;
+  animation: premium-shinery 6s infinite ease-in-out;
+  z-index: 4;
+}
+.aura-button .fundo-white {
+  position: absolute;
+  left: 5px;
+  width: 0%;
+  height: calc(100% - 10px);
+  top: 5px;
+  background: #ffffff;
+  border-radius: 16px;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 6;
+  opacity: 0;
+}
+.aura-button:hover .fundo-white {
+  width: calc(100% - 10px);
+  opacity: 1;
+}
+.aura-button .wrapper-icones {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  border-radius: 14px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.aura-button:hover .wrapper-icones {
+  left: calc(100% - 39px);
+}
+.aura-button .texto-principal,
+.aura-button .texto-hover {
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  color: #1e3a8a;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 10;
+  position: relative;
+}
+.aura-button .texto-hover {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translateX(25px);
+  opacity: 0;
+  z-index: 10;
+}
+.aura-button:hover .texto-principal {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+.aura-button:hover .texto-hover {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateX(-12px);
+}
+.aura-button .bottom-glow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 40%;
+  background: radial-gradient(circle at bottom, rgba(255, 255, 255, 0.6) 0%, transparent 70%);
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.7;
+}
