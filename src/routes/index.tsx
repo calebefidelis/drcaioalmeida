@@ -107,7 +107,7 @@ function Index() {
       </section>
 
       {/* Sobre */}
-      <section id="sobre" className="bg-accent text-primary">
+      <section id="sobre" className="relative z-10 -mt-8 rounded-t-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem]">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-5">
           <div className="md:col-span-2">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary sm:text-sm">Sobre</p>
@@ -124,7 +124,7 @@ function Index() {
       </section>
 
       {/* Serviços */}
-      <section id="servicos" className="relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
+      <section id="servicos" className="relative z-10 -mt-8 overflow-hidden rounded-t-[2.5rem] md:-mt-12 md:rounded-t-[3rem]" style={{ background: "var(--gradient-hero)" }}>
         <div className="mx-auto max-w-6xl px-6 py-24">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary sm:text-sm">Atendimento</p>
@@ -153,7 +153,7 @@ function Index() {
       </section>
 
       {/* CTA / Contato */}
-      <section id="contato" className="bg-accent text-primary">
+      <section id="contato" className="relative z-10 -mt-8 rounded-t-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem]">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <div
             className="overflow-hidden rounded-3xl px-8 py-14 text-accent shadow-[var(--shadow-soft)] md:px-14 md:py-20"
@@ -197,7 +197,7 @@ function Index() {
         </div>
       </section>
 
-      <footer className="bg-primary text-accent/80">
+      <footer className="relative z-10 -mt-8 rounded-t-[2.5rem] bg-primary text-accent/80 md:-mt-12 md:rounded-t-[3rem]">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
