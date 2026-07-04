@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Sparkles, Heart, Stethoscope, Smile, MapPin, Phone, Instagram, Star, Users, CalendarCheck, ClipboardList, ShieldCheck, GraduationCap, Award, Clock } from "lucide-react";
+import { Sparkles, Heart, Stethoscope, Smile, MapPin, Phone, Instagram, Star, Users, CalendarCheck, ClipboardList, ShieldCheck, GraduationCap, Award, Clock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import BlurText from "@/components/BlurText";
 import { FloatingNav, defaultNavItems } from "@/components/FloatingNav";
