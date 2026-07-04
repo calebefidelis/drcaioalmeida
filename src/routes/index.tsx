@@ -131,6 +131,14 @@ function Index() {
             />
           </div>
         </div>
+        <div className="wave-divider" aria-hidden>
+          <svg className="elementor-shape shape-light-blue" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+            <path d="M421.9,6.5c22.6-2.5,51.5,0.4,75.5,5.3c23.6,4.9,70.9,23.5,100.5,35.7c75.8,32.2,133.7,44.5,192.6,49.7 c23.6,2.1,48.7,3.5,103.4-2.5c75.8-8.5,86.1-11.5,86.1-11.5V0H0v30.3c0,0,72,32.6,158.4,20.1c39.2-5.7,64.1-16,116.6-30.6 C328.5,5.4,378.5,10.5,421.9,6.5z" fill="#bfdbfe"/>
+          </svg>
+          <svg className="elementor-shape shape-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+            <path d="M421.9,6.5c22.6-2.5,51.5,0.4,75.5,5.3c23.6,4.9,70.9,23.5,100.5,35.7c75.8,32.2,133.7,44.5,192.6,49.7 c23.6,2.1,48.7,3.5,103.4-2.5c75.8-8.5,86.1-11.5,86.1-11.5V100H0V30.3c0,0,72,32.6,158.4,20.1c39.2-5.7,64.1-16,116.6-30.6 C328.5,5.4,378.5,10.5,421.9,6.5z" fill="#ffffff"/>
+          </svg>
+        </div>
       </section>
 
       {/* Prova social */}
