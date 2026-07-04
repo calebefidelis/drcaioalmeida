@@ -3,6 +3,7 @@ import { Sparkles, Heart, Stethoscope, Smile, MapPin, Phone, Instagram, Star, Us
 import { Button } from "@/components/ui/button";
 import BlurText from "@/components/BlurText";
 import { FloatingNav, defaultNavItems } from "@/components/FloatingNav";
+import { motion } from "motion/react";
 import drCaio from "@/assets/dr-caio.jpg";
 import logo from "@/assets/logo-caio.png";
 
@@ -262,24 +263,50 @@ function Index() {
       </section>
 
       {/* Como funciona */}
-      <section className="relative z-10 -mt-8 rounded-t-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem]">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+      <section className="relative z-10 -mt-8 overflow-hidden rounded-t-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem]">
+        <div
+          className="pointer-events-none absolute -top-24 right-0 -z-0 h-[420px] w-[520px] rounded-full opacity-20 blur-3xl"
+          style={{ background: "var(--gradient-accent)" }}
+          aria-hidden
+        />
+        <div className="relative mx-auto max-w-6xl px-6 py-24">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary sm:text-sm">Como funciona</p>
-            <h2 className="mt-3 font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
-              <BlurText as="span" text="Do primeiro clique até seu sorriso pronto" />
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-secondary sm:text-sm">
+              <span className="h-px w-8 bg-secondary/60" /> Como funciona
+            </p>
+            <h2 className="mt-4 font-sans text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
+              <BlurText as="span" text="Do primeiro clique" className="block" />
+              <BlurText as="span" text="até seu sorriso pronto." className="block text-secondary" delay={140} />
             </h2>
-            <BlurText as="p" text="Um processo simples, transparente e sem pressão — feito para quem quer entender antes de decidir." className="mt-4 block font-light text-primary/70" delay={25} />
+            <BlurText as="p" text="Um processo simples, transparente e sem pressão — feito para quem quer entender antes de decidir." className="mt-5 block max-w-xl text-base font-light leading-relaxed text-primary/70 sm:text-lg" delay={25} />
           </div>
-          <ol className="mt-12 grid gap-6 md:grid-cols-3">
-            {steps.map(({ icon: Icon, title, desc }) => (
-              <li key={title} className="rounded-2xl border border-primary/10 bg-muted p-7">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl text-accent shadow-[var(--shadow-glow)]" style={{ background: "var(--gradient-accent)" }}>
-                  <Icon className="h-6 w-6" />
+          <ol className="relative mt-16 grid gap-6 md:grid-cols-3">
+            <div className="pointer-events-none absolute left-0 right-0 top-16 hidden h-px bg-gradient-to-r from-transparent via-secondary/30 to-transparent md:block" aria-hidden />
+            {steps.map(({ icon: Icon, title, desc }, idx) => (
+              <motion.li
+                key={title}
+                initial={{ opacity: 0, y: 40, filter: "blur(14px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, delay: idx * 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative overflow-hidden rounded-3xl border border-primary/10 bg-muted p-8 transition-all duration-500 hover:-translate-y-1 hover:border-secondary/40 hover:shadow-[var(--shadow-soft)]"
+              >
+                <span
+                  className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-40"
+                  style={{ background: "var(--gradient-accent)" }}
+                  aria-hidden
+                />
+                <div className="relative flex items-start justify-between">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl text-accent shadow-[var(--shadow-glow)] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3" style={{ background: "var(--gradient-accent)" }}>
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <span className="font-serif text-4xl font-bold leading-none text-primary/10 transition-colors duration-500 group-hover:text-secondary/30">
+                    0{idx + 1}
+                  </span>
                 </div>
-                <h3 className="mt-5 font-sans text-lg font-semibold text-primary sm:text-xl">{title}</h3>
-                <p className="mt-2 text-sm font-light leading-relaxed text-primary/75">{desc}</p>
-              </li>
+                <h3 className="relative mt-6 font-sans text-lg font-semibold leading-tight text-primary sm:text-xl">{title}</h3>
+                <p className="relative mt-3 text-sm font-light leading-relaxed text-primary/70">{desc}</p>
+              </motion.li>
             ))}
           </ol>
         </div>
