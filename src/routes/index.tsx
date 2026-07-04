@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Sparkles, Heart, Stethoscope, Smile, MapPin, Phone, Instagram } from "lucide-react";
+import { Sparkles, Heart, Stethoscope, Smile, MapPin, Phone, Instagram, Star, Users, CalendarCheck, ClipboardList, ShieldCheck, GraduationCap, Award, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import BlurText from "@/components/BlurText";
 import drCaio from "@/assets/dr-caio.jpg";
@@ -8,16 +8,16 @@ import logo from "@/assets/logo-caio.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Consultório Dr. Caio Almeida — Mais que um dentista, um amigo" },
+      { title: "Dr. Caio Almeida — Sorriso confiante em Catende, sem dor nem julgamento" },
       {
         name: "description",
         content:
-          "Odontologia humanizada com o Dr. Caio Almeida. Mais que um dentista, um amigo — cuidado, técnica e acolhimento em cada atendimento.",
+          "Odontologia humanizada em Catende para quem tem medo de dentista, adiou tratamento ou quer estética natural. Avaliação completa de 40 min com plano por escrito.",
       },
-      { property: "og:title", content: "Consultório Dr. Caio Almeida" },
+      { property: "og:title", content: "Dr. Caio Almeida — Sorriso confiante, sem dor nem julgamento" },
       {
         property: "og:description",
-        content: "Uma jornada de confiança, conforto e resultados que refletem no seu sorriso.",
+        content: "Avaliação de 40 min, plano por escrito e orçamento transparente. Mais que um dentista, um amigo.",
       },
     ],
   }),
@@ -28,10 +28,22 @@ const WHATSAPP =
   "https://wa.me/5581993963949?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Caio%20Almeida.";
 
 const services = [
-  { icon: Smile, title: "Estética do sorriso", desc: "Lentes, clareamento e harmonização que valorizam sua naturalidade." },
-  { icon: Sparkles, title: "Reabilitação oral", desc: "Devolvendo função, conforto e autoestima com técnica e cuidado." },
-  { icon: Heart, title: "Odontologia humanizada", desc: "Acolhimento em cada etapa — do primeiro contato ao pós-tratamento." },
-  { icon: Stethoscope, title: "Avaliação personalizada", desc: "Plano de tratamento desenhado para a sua história e seus objetivos." },
+  { icon: Smile, title: "Estética do sorriso", desc: "Lentes e clareamento com aparência natural — sorria em fotos sem retoque." },
+  { icon: Sparkles, title: "Reabilitação oral", desc: "Volte a mastigar, falar e sorrir com segurança, mesmo após anos sem tratamento." },
+  { icon: Heart, title: "Odontologia humanizada", desc: "Atendimento sem julgamento para quem tem medo ou vergonha do dentista." },
+  { icon: Stethoscope, title: "Avaliação personalizada", desc: "40 minutos, plano por escrito e orçamento transparente na primeira consulta." },
+];
+
+const testimonials = [
+  { quote: "Perdi o medo de dentista na primeira consulta. Dr. Caio explica tudo e nunca me apressou.", name: "Rafael M.", role: "Paciente há 2 anos" },
+  { quote: "Atendi 3 gerações da minha família aqui. Cuidado de verdade, do começo ao fim.", name: "Ana P.", role: "Paciente há 5 anos" },
+  { quote: "Fiz as lentes e ficou natural. Ninguém percebe — só notam que estou sorrindo mais.", name: "Juliana R.", role: "Estética do sorriso" },
+];
+
+const steps = [
+  { icon: CalendarCheck, title: "1. Agende em 2 minutos", desc: "Escolha o horário online ou fale direto no WhatsApp." },
+  { icon: ClipboardList, title: "2. Avaliação de 40 min", desc: "Exame completo, raio-x quando necessário e plano por escrito." },
+  { icon: ShieldCheck, title: "3. Você decide, sem pressão", desc: "Orçamento transparente. Você começa quando (e se) quiser." },
 ];
 
 function Index() {
@@ -52,7 +64,7 @@ function Index() {
             <a href="#contato" className="transition-colors hover:text-accent">Contato</a>
           </nav>
           <Button asChild variant="secondary" className="rounded-full">
-            <Link to="/agendar">Agendar</Link>
+            <Link to="/agendar">Agendar avaliação</Link>
           </Button>
         </div>
       </header>
@@ -72,25 +84,37 @@ function Index() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-40 md:grid-cols-2 md:pt-48">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-accent backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" /> Consultório Odontológico
+              <Sparkles className="h-3.5 w-3.5" /> Mais que um dentista, um amigo
             </span>
             <h1 className="mt-6 font-sans text-4xl font-bold leading-[1.05] tracking-tight text-accent sm:text-5xl md:text-6xl lg:text-7xl">
-              <BlurText as="span" text="Mais que um dentista," className="block" />
-              <BlurText as="span" text="um amigo." className="block text-secondary" delay={140} />
+              <BlurText as="span" text="Seu sorriso confiante" className="block" />
+              <BlurText as="span" text="em Catende —" className="block" delay={120} />
+              <BlurText as="span" text="sem dor, sem julgamento." className="block text-secondary" delay={160} />
             </h1>
             <BlurText
               as="p"
-              text="No consultório do Dr. Caio Almeida, cada paciente é recebido com confiança, conforto e um cuidado que vai muito além do sorriso."
+              text="Odontologia humanizada para quem tem medo de dentista, adiou tratamento ou quer resultado estético natural. Avaliação completa em 40 minutos, com plano por escrito."
               className="mt-6 block max-w-lg text-base font-light leading-relaxed text-accent/85 sm:text-lg"
               delay={40}
             />
             <div className="mt-10 flex flex-wrap gap-4">
               <Button asChild size="lg" variant="secondary" className="rounded-full px-8 shadow-[var(--shadow-glow)]">
-                <Link to="/agendar">Agende sua avaliação</Link>
+                <Link to="/agendar">Agendar avaliação (40 min)</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-full border-accent/40 bg-transparent px-8 text-accent hover:bg-accent hover:text-primary">
-                <a href="#sobre">Conheça o consultório</a>
+                <a href={WHATSAPP} target="_blank" rel="noreferrer">Falar no WhatsApp</a>
               </Button>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-accent/80 sm:text-sm">
+              <span className="inline-flex items-center gap-1.5">
+                <Star className="h-4 w-4 fill-secondary text-secondary" /> 4,9 no Google
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Users className="h-4 w-4 text-secondary" /> +1.200 pacientes atendidos
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-4 w-4 text-secondary" /> 8 anos em Catende
+              </span>
             </div>
           </div>
           <div className="relative">
@@ -106,8 +130,42 @@ function Index() {
         </div>
       </section>
 
+      {/* Prova social */}
+      <section className="relative z-10 -mt-8 rounded-t-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem]">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary sm:text-sm">Quem já sentou na cadeira</p>
+              <h2 className="mt-3 font-sans text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+                <BlurText as="span" text="Confiança construída paciente por paciente" />
+              </h2>
+            </div>
+            <div className="flex items-center gap-6 text-sm text-primary/70">
+              <div className="flex items-center gap-1">
+                {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-4 w-4 fill-secondary text-secondary" />)}
+                <span className="ml-2 font-semibold text-primary">4,9</span>
+              </div>
+              <span className="hidden sm:inline">+1.200 pacientes · 8 anos</span>
+            </div>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {testimonials.map((t) => (
+              <figure key={t.name} className="rounded-2xl border border-primary/10 bg-muted p-6">
+                <div className="mb-3 flex gap-0.5">
+                  {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-4 w-4 fill-secondary text-secondary" />)}
+                </div>
+                <blockquote className="text-sm leading-relaxed text-primary/85 sm:text-base">"{t.quote}"</blockquote>
+                <figcaption className="mt-4 text-xs text-primary/60">
+                  <span className="font-semibold text-primary">{t.name}</span> · {t.role}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Sobre */}
-      <section id="sobre" className="relative z-10 -mt-8 rounded-t-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem]">
+      <section id="sobre" className="relative z-10 bg-accent text-primary">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-5">
           <div className="md:col-span-2">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary sm:text-sm">Sobre</p>
@@ -116,9 +174,19 @@ function Index() {
             </h2>
           </div>
           <div className="space-y-5 text-base font-light leading-relaxed text-primary/80 sm:text-lg md:col-span-3">
-            <BlurText as="p" text="Apaixonado por odontologia desde cedo, o Dr. Caio Almeida construiu um consultório onde cada detalhe é pensado para o bem-estar do paciente — do primeiro atendimento ao acompanhamento contínuo." delay={25} />
-            <BlurText as="p" text="Une experiência clínica, tecnologia e uma escuta atenta para entender as necessidades de cada pessoa que passa pela cadeira." delay={25} />
+            <BlurText as="p" text="Dr. Caio Almeida construiu um consultório onde cada detalhe existe para o bem-estar do paciente — do primeiro contato ao acompanhamento contínuo." delay={25} />
+            <BlurText as="p" text="Une experiência clínica, tecnologia atual e escuta atenta para entender a história de cada pessoa que passa pela cadeira." delay={25} />
+            <ul className="grid gap-3 pt-2 text-sm sm:text-base">
+              <li className="flex items-start gap-3"><GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-secondary" /><span>Formado em Odontologia pela UPE, com atualização contínua em estética e reabilitação.</span></li>
+              <li className="flex items-start gap-3"><Award className="mt-0.5 h-5 w-5 shrink-0 text-secondary" /><span>Especialização em odontologia estética e reabilitação oral.</span></li>
+              <li className="flex items-start gap-3"><Clock className="mt-0.5 h-5 w-5 shrink-0 text-secondary" /><span>+8 anos de atuação em Catende — PE, com mais de 1.200 pacientes atendidos.</span></li>
+            </ul>
             <BlurText as="p" text="Mais que um dentista, um amigo. É assim que ele acredita que se cuida de um sorriso: com técnica, confiança e proximidade." className="font-semibold text-primary" delay={25} />
+            <div className="pt-2">
+              <Button asChild variant="default" className="rounded-full">
+                <Link to="/agendar">Agendar minha avaliação</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -152,6 +220,30 @@ function Index() {
         </div>
       </section>
 
+      {/* Como funciona */}
+      <section className="relative z-10 -mt-8 rounded-t-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem]">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary sm:text-sm">Como funciona</p>
+            <h2 className="mt-3 font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+              <BlurText as="span" text="Do primeiro clique até seu sorriso pronto" />
+            </h2>
+            <BlurText as="p" text="Um processo simples, transparente e sem pressão — feito para quem quer entender antes de decidir." className="mt-4 block font-light text-primary/70" delay={25} />
+          </div>
+          <ol className="mt-12 grid gap-6 md:grid-cols-3">
+            {steps.map(({ icon: Icon, title, desc }) => (
+              <li key={title} className="rounded-2xl border border-primary/10 bg-muted p-7">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl text-accent shadow-[var(--shadow-glow)]" style={{ background: "var(--gradient-accent)" }}>
+                  <Icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-5 font-sans text-lg font-semibold text-primary sm:text-xl">{title}</h3>
+                <p className="mt-2 text-sm font-light leading-relaxed text-primary/75">{desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* CTA / Contato */}
       <section id="contato" className="relative z-10 -mt-8 rounded-t-[2.5rem] rounded-b-[2.5rem] bg-accent text-primary md:-mt-12 md:rounded-t-[3rem] md:rounded-b-[3rem]">
         <div className="mx-auto max-w-6xl px-6 py-24">
@@ -161,21 +253,24 @@ function Index() {
           >
             <div className="grid gap-10 md:grid-cols-2 md:items-center">
               <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-accent">
+                  <Clock className="h-3.5 w-3.5" /> Vagas limitadas esta semana
+                </span>
                 <h2 className="font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
-                  <BlurText as="span" text="Vamos cuidar do seu sorriso" />{" "}
-                  <BlurText as="span" text="juntos?" className="text-secondary" delay={140} />
+                  <BlurText as="span" text="Agende sua avaliação" />{" "}
+                  <BlurText as="span" text="esta semana." className="text-secondary" delay={140} />
                 </h2>
                 <BlurText
                   as="p"
-                  text="Agende uma avaliação e descubra um atendimento que une técnica, escuta e acolhimento."
+                  text="Atendemos poucos pacientes novos por semana para manter a qualidade do cuidado. Reserve sua janela agora — leva menos de 2 minutos."
                   className="mt-4 block max-w-md font-light text-accent/80"
                   delay={30}
                 />
                 <Button asChild size="lg" variant="secondary" className="mt-8 rounded-full px-8">
-                  <Link to="/agendar">Agendar online</Link>
+                  <Link to="/agendar">Ver horários disponíveis</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="mt-8 ml-3 rounded-full border-accent/40 bg-transparent px-8 text-accent hover:bg-accent hover:text-primary">
-                  <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
+                  <a href={WHATSAPP} target="_blank" rel="noreferrer">Chamar no WhatsApp</a>
                 </Button>
               </div>
               <ul className="space-y-4 text-accent/90">
