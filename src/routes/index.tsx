@@ -195,27 +195,66 @@ function Index() {
 
       {/* Serviços */}
       <section id="servicos" className="relative z-10 -mt-8 overflow-hidden rounded-t-[2.5rem] md:-mt-12 md:rounded-t-[3rem]" style={{ background: "var(--gradient-hero)" }}>
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-secondary sm:text-sm">Atendimento</p>
-            <h2 className="mt-3 font-sans text-3xl font-bold leading-tight tracking-tight text-accent sm:text-4xl md:text-5xl">
-              <BlurText as="span" text="Cuidado completo para o seu sorriso" />
-            </h2>
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 -z-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
+          style={{ background: "var(--gradient-accent)" }}
+          aria-hidden
+        />
+        <div className="relative mx-auto max-w-6xl px-6 py-24">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-secondary sm:text-sm">
+                <span className="h-px w-8 bg-secondary/60" /> Atendimento
+              </p>
+              <h2 className="mt-4 font-sans text-3xl font-bold leading-[1.1] tracking-tight text-accent sm:text-4xl md:text-5xl lg:text-6xl">
+                <BlurText as="span" text="Cuidado completo" className="block" />
+                <BlurText as="span" text="para o seu sorriso." className="block text-secondary" delay={140} />
+              </h2>
+              <BlurText
+                as="p"
+                text="Cada especialidade pensada para devolver conforto, saúde e autoestima — do primeiro sorriso ao acompanhamento contínuo."
+                className="mt-5 block max-w-xl text-base font-light leading-relaxed text-accent/75 sm:text-lg"
+                delay={25}
+              />
+            </div>
+            <Link
+              to="/agendar"
+              className="group hidden items-center gap-2 rounded-full border border-accent/25 bg-accent/5 px-5 py-2.5 text-sm font-medium text-accent transition-colors hover:border-secondary hover:bg-accent/10 md:inline-flex"
+            >
+              Ver todos os serviços
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
           </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map(({ icon: Icon, title, desc }) => (
+
+          <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map(({ icon: Icon, title, desc }, idx) => (
               <article
                 key={title}
-                className="group rounded-2xl border border-accent/15 bg-accent/5 p-7 backdrop-blur transition-[var(--transition-smooth)] hover:-translate-y-1 hover:border-secondary/60 hover:bg-accent/10"
+                className="group relative overflow-hidden rounded-3xl border border-accent/10 bg-accent/[0.04] p-7 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-secondary/50 hover:bg-accent/[0.08] hover:shadow-[var(--shadow-glow)]"
               >
-                <div
-                  className="flex h-12 w-12 items-center justify-center rounded-xl text-accent shadow-[var(--shadow-glow)]"
+                <span
+                  className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-70"
                   style={{ background: "var(--gradient-accent)" }}
-                >
-                  <Icon className="h-6 w-6" />
+                  aria-hidden
+                />
+                <div className="relative flex items-start justify-between">
+                  <div
+                    className="flex h-14 w-14 items-center justify-center rounded-2xl text-accent shadow-[var(--shadow-glow)] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+                    style={{ background: "var(--gradient-accent)" }}
+                  >
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <span className="text-xs font-mono text-accent/40">0{idx + 1}</span>
                 </div>
-                <h3 className="mt-5 font-sans text-lg font-semibold text-accent sm:text-xl">{title}</h3>
-                <p className="mt-2 text-sm font-light leading-relaxed text-accent/75">{desc}</p>
+                <h3 className="relative mt-6 font-sans text-lg font-semibold leading-tight text-accent sm:text-xl">
+                  {title}
+                </h3>
+                <p className="relative mt-3 text-sm font-light leading-relaxed text-accent/70">
+                  {desc}
+                </p>
+                <div className="relative mt-6 flex items-center gap-2 text-xs font-medium text-secondary opacity-0 transition-all duration-500 group-hover:opacity-100">
+                  Saiba mais <ArrowRight className="h-3.5 w-3.5" />
+                </div>
               </article>
             ))}
           </div>
