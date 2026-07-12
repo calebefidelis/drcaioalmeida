@@ -332,7 +332,7 @@ a[href*="lovable.dev"][target="_blank"] {
   margin: 2px;
   border-radius: calc(1rem - 2px);
   overflow: hidden;
-  background: linear-gradient(160deg, #0b2a4a 0%, #1e3a8a 60%, #0b2a4a 100%);
+  background: var(--gradient-accent);
 }
 
 /* Aura button */
@@ -342,14 +342,14 @@ a[href*="lovable.dev"][target="_blank"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 44px;
-  min-width: 220px;
-  padding: 0 24px;
-  border-radius: 20px;
+  height: 52px;
+  min-width: 280px;
+  padding: 0 28px 0 56px;
+  border-radius: 26px;
   background: #A9DDF7;
   overflow: hidden;
   transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-  clip-path: inset(0 round 20px);
+  clip-path: inset(0 round 26px);
   font-family: 'Sora', ui-sans-serif, system-ui, sans-serif;
   border: 0;
   cursor: pointer;
@@ -406,10 +406,10 @@ a[href*="lovable.dev"][target="_blank"] {
   left: 5px;
   top: 50%;
   transform: translateY(-50%);
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
-  border-radius: 14px;
+  border-radius: 18px;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -418,7 +418,7 @@ a[href*="lovable.dev"][target="_blank"] {
   transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .aura-button:hover .wrapper-icones {
-  left: calc(100% - 39px);
+  left: calc(100% - 47px);
 }
 .aura-button .texto-principal,
 .aura-button .texto-hover {
