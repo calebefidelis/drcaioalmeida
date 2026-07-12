@@ -326,7 +326,7 @@ function Index() {
                 </span>
                 <h2 className="font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
                   <BlurText as="span" text="Agende sua avaliação" />{" "}
-                  <BlurText as="span" text="esta semana." className="text-secondary" delay={140} />
+                  <BlurText as="span" text="esta semana." className="text-primary" delay={140} />
                 </h2>
                 <BlurText
                   as="p"
@@ -353,15 +353,15 @@ function Index() {
               </div>
               <ul className="space-y-4 text-accent/90">
                 <li className="flex items-start gap-3">
-                  <Phone className="mt-1 h-5 w-5 text-secondary" />
+                  <Phone className="mt-1 h-5 w-5 text-primary" />
                   <span>(81) 99396-3949</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <MapPin className="mt-1 h-5 w-5 text-secondary" />
+                  <MapPin className="mt-1 h-5 w-5 text-primary" />
                   <span>Centro, Catende - PE, 55400-000</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Instagram className="mt-1 h-5 w-5 text-secondary" />
+                  <Instagram className="mt-1 h-5 w-5 text-primary" />
                   <span>@drcaioalmeida</span>
                 </li>
               </ul>
