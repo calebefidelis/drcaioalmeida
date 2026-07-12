@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import BlurText from "@/components/BlurText";
 import { FloatingNav, defaultNavItems } from "@/components/FloatingNav";
 import { motion } from "motion/react";
-import drCaio from "@/assets/dr-caio.jpg";
 import logo from "@/assets/logo-caio.png";
 
 export const Route = createFileRoute("/")({
