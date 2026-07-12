@@ -1,102 +1,81 @@
-## Objetivo
+# Redesign Painel Admin — Estilo Dentzo
 
-Trazer a estrutura de agendamento do projeto "Francis Barber Suite" para a clínica odontológica do Dr. Caio Almeida, adaptando para o contexto de uma única clínica com um único profissional (não multi-loja, não multi-profissional).
+Refazer o painel administrativo do Dr. Caio com o layout e funções do Dentzo, mantendo a paleta atual (navy/azul/ciano). Trabalho grande: novas tabelas, novas rotas e redesenho completo do dashboard.
 
-## Stack / adaptações
+## 1. Novas tabelas no backend
 
-O projeto da barbearia usa React Router + Supabase tradicional. Este projeto usa **TanStack Start + Lovable Cloud**. Vou reescrever os arquivos seguindo as convenções daqui (rotas em `src/routes/`, `createServerFn` quando precisar de service role, queries de leitura direto via cliente Supabase do browser para dados públicos).
+- **patients** — id, name, email, phone, birth_date, gender, notes, timestamps. RLS: só admin.
+- **transactions** (financeiro) — id, patient_id (opcional), appointment_id (opcional), kind (`income` | `expense`), status (`pending` | `paid` | `overdue`), amount, due_date, paid_at, description, timestamps. RLS: só admin.
+- **notifications** — id, kind (`payment_pending` | `payment_receivable` | `budget_pending` | `appointments_today` | `custom`), title, body, severity, read_at, meta jsonb, created_at. RLS: só admin.
+- Adicionar coluna `patient_id uuid` (nullable, FK) em `appointments` para ligar consultas a pacientes existentes (mantém patient_name/phone para compatibilidade).
 
-Ativarei o **Lovable Cloud** (banco + auth) antes de começar.
+Cada tabela: GRANT para authenticated + service_role, RLS habilitado, policies via `has_role(auth.uid(), 'admin')`, trigger `set_updated_at` onde aplicável.
 
-## Banco de dados (simplificado)
+## 2. Novo sidebar
 
-```text
-services           — serviços oferecidos (limpeza, restauração, etc.)
-  id, name, description, duration_minutes, price, active, position
+Substituir itens atuais por: **Dashboard**, **Pacientes**, **Agenda**, **Financeiro**, **Estoque** (placeholder), **Mensagens** (placeholder), **Serviços**, **Horários**. Ícones do lucide. Manter cores navy/ciano.
 
-clinic_schedule    — horário padrão de atendimento por dia da semana
-  id, weekday (0-6), start_time, end_time, active
+## 3. Novas rotas
 
-appointments       — agendamentos
-  id, service_id, patient_name, patient_phone, patient_email,
-  notes, starts_at, ends_at, price_snapshot, status, created_at
+- `/admin` — Dashboard novo (ver seção 4)
+- `/admin/pacientes` — lista + criar/editar paciente
+- `/admin/financeiro` — lista de transações (income/expense) + criar
+- `/admin/estoque` — placeholder "Em breve"
+- `/admin/mensagens` — placeholder "Em breve"
+- (mantém `/admin/agenda`, `/admin/servicos`, `/admin/horarios`)
 
-user_roles         — controle de admin (padrão Lovable)
-  id, user_id, role (enum: admin)
-```
+## 4. Novo Dashboard (`/admin`)
 
-RLS:
-- `services` e `clinic_schedule`: leitura pública (anon); escrita só admin.
-- `appointments`: INSERT público (paciente cria); SELECT/UPDATE só admin. Horários ocupados expostos via VIEW pública só com `starts_at`/`ends_at` (sem PII).
-- `user_roles`: leitura via função `has_role` (security definer).
-
-Seed: 4 serviços base — Limpeza, Restauração, Clareamento, Avaliação — e horário padrão seg–sex 08:00–18:00, sáb 08:00–12:00.
-
-## Rotas
-
-**Públicas:**
-- `/` — landing atual (já existe, mantém) + botão "Agende sua avaliação" passa a apontar para `/agendar`.
-- `/agendar` — fluxo de agendamento em 4 passos: serviço → data → horário → dados do paciente → confirmação.
-- `/agendamento/:id` — tela "Agendamento confirmado" com resumo + botão WhatsApp.
-- `/auth` — login (email/senha) para o admin acessar o painel.
-
-**Admin (protegidas, sob `_authenticated/`):**
-- `/admin` — dashboard: próximos agendamentos do dia, total da semana.
-- `/admin/agenda` — agenda completa com filtro por data, mudar status (confirmado / concluído / cancelado / falta).
-- `/admin/servicos` — CRUD de serviços.
-- `/admin/horarios` — editar horário padrão por dia da semana.
-
-## Componentes / arquivos novos
+Layout em grid 3-col no desktop, 1-col no mobile, replicando Dentzo:
 
 ```text
-src/routes/
-  agendar.tsx                    # fluxo público de booking (stepper)
-  agendamento.$id.tsx            # tela de confirmação
-  auth.tsx                       # login
-  _authenticated/
-    route.tsx                    # gate (integration-managed)
-    admin.tsx                    # layout admin com sidebar
-    admin.index.tsx              # dashboard
-    admin.agenda.tsx
-    admin.servicos.tsx
-    admin.horarios.tsx
-
-src/components/
-  AdminSidebar.tsx
-  BookingStepper.tsx             # indicador de passos
-
-src/lib/
-  booking.functions.ts           # createServerFn p/ ações privilegiadas
-                                 # (criar agendamento, listar horários ocupados)
+┌──────────────────────────────────────────────────────────┐
+│ Header: "Olá, Dr. Caio" + subtítulo                       │
+├────────────┬───────────────────────────┬─────────────────┤
+│ Ações      │ KPIs (2×2):               │ Notificações    │
+│ Rápidas    │  Consultas hoje | Pac.    │  - pendentes    │
+│ 2×2 grid   │  ativos | Faturamento |   │  - a receber    │
+│            │  Taxa comparecimento      │  - orçamentos   │
+│            ├───────────────────────────┤  - hoje         │
+│ Próximo    │ Consultas da Semana       ├─────────────────┤
+│ Paciente   │ (line chart, últimos 7d)  │ Aniversariantes │
+│ card       │                           │                 │
+├────────────┼───────────────────────────┴─────────────────┤
+│ Agenda do  │ Receita x Despesa (chart)                   │
+│ Dia lista  │                                             │
+└────────────┴─────────────────────────────────────────────┘
 ```
 
-A landing atual (`src/routes/index.tsx`) não muda visualmente — só os CTAs "Agendar / Agende sua avaliação" passam a linkar para `/agendar` em vez do WhatsApp.
+Componentes: cards com `bg-card`, ícones em círculos com `bg-muted`, gráficos com `recharts` (line + bar), badges/pills coloridos para severidade das notificações usando as cores da paleta (secondary/primary/destructive) — sem introduzir cores novas.
 
-## Fluxo de agendamento (paciente)
+Dados:
+- **Consultas hoje** — count de appointments where `starts_at::date = today` e status != cancelled
+- **Pacientes ativos** — count de patients
+- **Faturamento mensal** — sum de transactions where kind=income, paid_at no mês corrente
+- **Taxa comparecimento** — appointments completed / total do mês
+- **Consultas da Semana** — group by dia (últimos 7d)
+- **Próximo Paciente** — próximo appointment upcoming
+- **Notificações** — top 4 de `notifications` não lidas
+- **Aniversariantes** — patients com birth_date nos próximos 30 dias
+- **Agenda do Dia** — lista de appointments de hoje
+- **Receita x Despesa** — soma por mês (últimos 6 meses)
 
-1. **Serviço** — escolhe 1 serviço da lista.
-2. **Data** — calendário, desabilita dias sem horário.
-3. **Horário** — slots de 15 em 15 min dentro do horário do dia, removendo conflitos.
-4. **Dados** — nome, WhatsApp, email opcional, observação. Validação Zod.
-5. Confirma → grava → redireciona pra `/agendamento/:id` com resumo.
+## 5. Páginas de suporte
 
-## Painel admin
-
-- Login email/senha. Primeiro usuário cadastrado precisa receber role `admin` manualmente (instruirei como).
-- Sidebar com 4 seções, layout dedicado.
-- Agenda mostra cards por agendamento com ações: confirmar, marcar como concluído, cancelar, marcar falta.
+- **Pacientes** — tabela com nome/telefone/aniversário/última consulta, dialog para criar/editar.
+- **Financeiro** — tabela de transactions com filtros por kind/status, dialog para criar.
+- **Estoque** e **Mensagens** — placeholder simples "Em breve".
 
 ## Detalhes técnicos
 
-- Cliente Supabase do browser para leituras públicas (services, slots ocupados) e para `INSERT` em appointments — sem service role.
-- `createServerFn` apenas pra operações que exigem service role (não previstas neste escopo — admin loga e usa o cliente normal com RLS de admin).
-- Validação com Zod em todos os formulários.
-- Datas em `date-fns` com `ptBR`.
-- shadcn: Calendar, Card, Button, Input, Label, Textarea, Sidebar.
+- Estado via `useState`/`useEffect` + client `supabase` direto (consistente com o padrão atual do projeto).
+- Charts com `recharts` (já usado em `src/components/ui/chart.tsx`).
+- Tokens semânticos apenas (`bg-card`, `text-primary`, `text-secondary`, `bg-muted`).
+- Sem `bg-blue-500` ou hex hardcoded em componentes.
+- Placeholders visuais: se uma tabela ainda estiver vazia (ex.: pacientes), os cards mostram 0/lista vazia com mensagem — nada quebra.
 
-## O que NÃO vou portar
+## Ordem de execução
 
-- Múltiplas lojas (`barbershops`) — clínica única.
-- Múltiplos profissionais (`barbers`) — só Dr. Caio.
-- Página "Minhas consultas" do paciente — paciente não precisa criar conta.
-- Cadastro/signup público — só admin tem login.
+1. Migration única com as 3 tabelas novas + coluna `patient_id` em appointments + policies + grants + triggers.
+2. Após aprovação: novo `AdminSidebar`, novas rotas placeholders/CRUDs.
+3. Redesenho de `/admin` (dashboard).
