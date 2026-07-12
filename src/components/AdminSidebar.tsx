@@ -1,5 +1,5 @@
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
-import { LayoutDashboard, CalendarDays, Stethoscope, Clock, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, CalendarDays, DollarSign, Package, MessageSquare, Stethoscope, Clock, LogOut } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent,
   SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarFooter,
@@ -9,7 +9,11 @@ import logo from "@/assets/logo-caio.png";
 
 const items = [
   { title: "Dashboard", url: "/admin" as const, icon: LayoutDashboard, exact: true },
+  { title: "Pacientes", url: "/admin/pacientes" as const, icon: Users, exact: false },
   { title: "Agenda", url: "/admin/agenda" as const, icon: CalendarDays, exact: false },
+  { title: "Financeiro", url: "/admin/financeiro" as const, icon: DollarSign, exact: false },
+  { title: "Estoque", url: "/admin/estoque" as const, icon: Package, exact: false },
+  { title: "Mensagens", url: "/admin/mensagens" as const, icon: MessageSquare, exact: false },
   { title: "Serviços", url: "/admin/servicos" as const, icon: Stethoscope, exact: false },
   { title: "Horários", url: "/admin/horarios" as const, icon: Clock, exact: false },
 ];
