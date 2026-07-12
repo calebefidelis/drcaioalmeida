@@ -20,6 +20,7 @@ import { Route as AuthenticatedAdminServicosRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminPacientesRouteImport } from './routes/_authenticated/admin.pacientes'
 import { Route as AuthenticatedAdminMensagensRouteImport } from './routes/_authenticated/admin.mensagens'
 import { Route as AuthenticatedAdminHorariosRouteImport } from './routes/_authenticated/admin.horarios'
+import { Route as AuthenticatedAdminFinanceiroRouteImport } from './routes/_authenticated/admin.financeiro'
 import { Route as AuthenticatedAdminEstoqueRouteImport } from './routes/_authenticated/admin.estoque'
 import { Route as AuthenticatedAdminAgendaRouteImport } from './routes/_authenticated/admin.agenda'
 
@@ -81,6 +82,12 @@ const AuthenticatedAdminHorariosRoute =
     path: '/horarios',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminFinanceiroRoute =
+  AuthenticatedAdminFinanceiroRouteImport.update({
+    id: '/financeiro',
+    path: '/financeiro',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminEstoqueRoute =
   AuthenticatedAdminEstoqueRouteImport.update({
     id: '/estoque',
@@ -102,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/agendamento/$id': typeof AgendamentoIdRoute
   '/admin/agenda': typeof AuthenticatedAdminAgendaRoute
   '/admin/estoque': typeof AuthenticatedAdminEstoqueRoute
+  '/admin/financeiro': typeof AuthenticatedAdminFinanceiroRoute
   '/admin/horarios': typeof AuthenticatedAdminHorariosRoute
   '/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
   '/admin/pacientes': typeof AuthenticatedAdminPacientesRoute
@@ -115,6 +123,7 @@ export interface FileRoutesByTo {
   '/agendamento/$id': typeof AgendamentoIdRoute
   '/admin/agenda': typeof AuthenticatedAdminAgendaRoute
   '/admin/estoque': typeof AuthenticatedAdminEstoqueRoute
+  '/admin/financeiro': typeof AuthenticatedAdminFinanceiroRoute
   '/admin/horarios': typeof AuthenticatedAdminHorariosRoute
   '/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
   '/admin/pacientes': typeof AuthenticatedAdminPacientesRoute
@@ -131,6 +140,7 @@ export interface FileRoutesById {
   '/agendamento/$id': typeof AgendamentoIdRoute
   '/_authenticated/admin/agenda': typeof AuthenticatedAdminAgendaRoute
   '/_authenticated/admin/estoque': typeof AuthenticatedAdminEstoqueRoute
+  '/_authenticated/admin/financeiro': typeof AuthenticatedAdminFinanceiroRoute
   '/_authenticated/admin/horarios': typeof AuthenticatedAdminHorariosRoute
   '/_authenticated/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
   '/_authenticated/admin/pacientes': typeof AuthenticatedAdminPacientesRoute
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/agendamento/$id'
     | '/admin/agenda'
     | '/admin/estoque'
+    | '/admin/financeiro'
     | '/admin/horarios'
     | '/admin/mensagens'
     | '/admin/pacientes'
@@ -160,6 +171,7 @@ export interface FileRouteTypes {
     | '/agendamento/$id'
     | '/admin/agenda'
     | '/admin/estoque'
+    | '/admin/financeiro'
     | '/admin/horarios'
     | '/admin/mensagens'
     | '/admin/pacientes'
@@ -175,6 +187,7 @@ export interface FileRouteTypes {
     | '/agendamento/$id'
     | '/_authenticated/admin/agenda'
     | '/_authenticated/admin/estoque'
+    | '/_authenticated/admin/financeiro'
     | '/_authenticated/admin/horarios'
     | '/_authenticated/admin/mensagens'
     | '/_authenticated/admin/pacientes'
@@ -269,6 +282,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminHorariosRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/financeiro': {
+      id: '/_authenticated/admin/financeiro'
+      path: '/financeiro'
+      fullPath: '/admin/financeiro'
+      preLoaderRoute: typeof AuthenticatedAdminFinanceiroRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/estoque': {
       id: '/_authenticated/admin/estoque'
       path: '/estoque'
@@ -289,6 +309,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAgendaRoute: typeof AuthenticatedAdminAgendaRoute
   AuthenticatedAdminEstoqueRoute: typeof AuthenticatedAdminEstoqueRoute
+  AuthenticatedAdminFinanceiroRoute: typeof AuthenticatedAdminFinanceiroRoute
   AuthenticatedAdminHorariosRoute: typeof AuthenticatedAdminHorariosRoute
   AuthenticatedAdminMensagensRoute: typeof AuthenticatedAdminMensagensRoute
   AuthenticatedAdminPacientesRoute: typeof AuthenticatedAdminPacientesRoute
@@ -299,6 +320,7 @@ interface AuthenticatedAdminRouteChildren {
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAgendaRoute: AuthenticatedAdminAgendaRoute,
   AuthenticatedAdminEstoqueRoute: AuthenticatedAdminEstoqueRoute,
+  AuthenticatedAdminFinanceiroRoute: AuthenticatedAdminFinanceiroRoute,
   AuthenticatedAdminHorariosRoute: AuthenticatedAdminHorariosRoute,
   AuthenticatedAdminMensagensRoute: AuthenticatedAdminMensagensRoute,
   AuthenticatedAdminPacientesRoute: AuthenticatedAdminPacientesRoute,
