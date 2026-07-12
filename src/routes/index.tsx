@@ -122,13 +122,15 @@ function Index() {
           </div>
           <div className="relative">
             <div className="absolute -inset-4 rounded-[2rem] opacity-70 blur-2xl" style={{ background: "var(--gradient-accent)" }} aria-hidden />
-            <img
-              src={drCaio}
-              alt="Dr. Caio Almeida, dentista"
-              width={1024}
-              height={1280}
-              className="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-[var(--shadow-soft)]"
-            />
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] shadow-[var(--shadow-soft)]">
+              <iframe
+                src="https://player.cloudinary.com/embed/?cloud_name=duihicyei&public_id=Um_sorriso_saud%C3%A1vel_come%C3%A7a_aqui_Conhe%C3%A7a_o_Consult%C3%B3rio_Odontol%C3%B3gico_do_Dr._Caio_Almeida_onde_ds5piq&fluid=true&controls=true&muted=true&autoplay=true&loop=true"
+                title="Consultório Odontológico Dr. Caio Almeida"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            </div>
           </div>
         </div>
       </section>
