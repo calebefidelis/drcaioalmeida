@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useQueries } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import {
@@ -12,6 +13,13 @@ import { LineChart, Line, ResponsiveContainer, XAxis, YAxis, Tooltip, BarChart, 
 
 export const Route = createFileRoute("/_authenticated/admin/")({
   component: Dashboard,
+  errorComponent: ({ error, reset }) => (
+    <div className="p-6 text-sm text-destructive">
+      <p className="font-semibold">Falha ao carregar o painel.</p>
+      <p className="mt-1 text-xs opacity-80">{error.message}</p>
+      <button onClick={reset} className="mt-3 rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground">Tentar novamente</button>
+    </div>
+  ),
 });
 
 type Appt = {
@@ -28,73 +36,92 @@ type Notif = { id: string; kind: string; title: string; body: string | null; sev
 
 const brl = (n: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 1, notation: n >= 1000 ? "compact" : "standard" }).format(n);
 
-function Dashboard() {
-  const [today, setToday] = useState<Appt[]>([]);
-  const [nextAppt, setNextAppt] = useState<Appt | null>(null);
-  const [patientsCount, setPatientsCount] = useState(0);
-  const [monthlyRevenue, setMonthlyRevenue] = useState(0);
-  const [attendanceRate, setAttendanceRate] = useState(0);
-  const [weekData, setWeekData] = useState<{ day: string; count: number }[]>([]);
-  const [monthData, setMonthData] = useState<{ month: string; receita: number; despesa: number }[]>([]);
-  const [notifs, setNotifs] = useState<Notif[]>([]);
-  const [birthdays, setBirthdays] = useState<Patient[]>([]);
+/**
+ * Fábrica de queryOptions do dashboard.
+ * Uma única instância de `now` é passada para manter as janelas de tempo
+ * consistentes entre queries e evitar re-execuções por identidade de chave.
+ */
+function dashboardQueries(now: Date) {
+  const dayStart = startOfDay(now);
+  const dayEnd = endOfDay(now);
+  const monthStart = startOfMonth(now);
+  const monthEnd = endOfDay(endOfMonth(now));
+  const weekStart = subDays(dayStart, 6);
+  const sixStart = startOfMonth(subDays(now, 180));
+  const dayKey = format(dayStart, "yyyy-MM-dd");
+  const monthKey = format(monthStart, "yyyy-MM");
+  const staleTime = 60_000;
 
-  useEffect(() => {
-    const now = new Date();
-    const dayStart = startOfDay(now);
-    const dayEnd = endOfDay(now);
-    const monthStart = startOfMonth(now);
-    const monthEnd = endOfMonth(now);
-    const weekStart = subDays(dayStart, 6);
-
-    // consultas hoje
-    supabase.from("appointments")
-      .select("id,service_name,patient_name,patient_phone,starts_at,ends_at,status")
-      .gte("starts_at", dayStart.toISOString())
-      .lte("starts_at", dayEnd.toISOString())
-      .neq("status", "cancelled")
-      .order("starts_at")
-      .then(({ data }) => setToday((data ?? []) as Appt[]));
-
-    // próximo paciente
-    supabase.from("appointments")
-      .select("id,service_name,patient_name,patient_phone,starts_at,ends_at,status")
-      .gte("starts_at", now.toISOString())
-      .neq("status", "cancelled")
-      .order("starts_at")
-      .limit(1)
-      .then(({ data }) => setNextAppt(((data ?? [])[0] as Appt) ?? null));
-
-    // pacientes ativos
-    supabase.from("patients").select("id", { count: "exact", head: true })
-      .then(({ count }) => setPatientsCount(count ?? 0));
-
-    // faturamento mensal (receita paga no mês)
-    supabase.from("transactions").select("amount")
-      .eq("kind", "income").eq("status", "paid")
-      .gte("paid_at", monthStart.toISOString()).lte("paid_at", monthEnd.toISOString())
-      .then(({ data }) => {
-        const total = (data ?? []).reduce((s, r) => s + Number((r as { amount: number }).amount), 0);
-        setMonthlyRevenue(total);
-      });
-
-    // taxa de comparecimento no mês
-    supabase.from("appointments")
-      .select("status")
-      .gte("starts_at", monthStart.toISOString()).lte("starts_at", monthEnd.toISOString())
-      .then(({ data }) => {
+  return {
+    today: {
+      queryKey: ["admin", "appts", "today", dayKey] as const,
+      staleTime,
+      queryFn: async (): Promise<Appt[]> => {
+        const { data, error } = await supabase.from("appointments")
+          .select("id,service_name,patient_name,patient_phone,starts_at,ends_at,status")
+          .gte("starts_at", dayStart.toISOString())
+          .lte("starts_at", dayEnd.toISOString())
+          .neq("status", "cancelled")
+          .order("starts_at");
+        if (error) throw error;
+        return (data ?? []) as Appt[];
+      },
+    },
+    next: {
+      queryKey: ["admin", "appts", "next"] as const,
+      staleTime,
+      queryFn: async (): Promise<Appt | null> => {
+        const { data, error } = await supabase.from("appointments")
+          .select("id,service_name,patient_name,patient_phone,starts_at,ends_at,status")
+          .gte("starts_at", now.toISOString())
+          .neq("status", "cancelled")
+          .order("starts_at").limit(1);
+        if (error) throw error;
+        return ((data ?? [])[0] as Appt) ?? null;
+      },
+    },
+    patientsCount: {
+      queryKey: ["admin", "patients", "count"] as const,
+      staleTime,
+      queryFn: async () => {
+        const { count, error } = await supabase.from("patients").select("id", { count: "exact", head: true });
+        if (error) throw error;
+        return count ?? 0;
+      },
+    },
+    monthlyRevenue: {
+      queryKey: ["admin", "revenue", monthKey] as const,
+      staleTime,
+      queryFn: async () => {
+        const { data, error } = await supabase.from("transactions").select("amount")
+          .eq("kind", "income").eq("status", "paid")
+          .gte("paid_at", monthStart.toISOString()).lte("paid_at", monthEnd.toISOString());
+        if (error) throw error;
+        return (data ?? []).reduce((s, r) => s + Number((r as { amount: number }).amount), 0);
+      },
+    },
+    attendance: {
+      queryKey: ["admin", "attendance", monthKey] as const,
+      staleTime,
+      queryFn: async () => {
+        const { data, error } = await supabase.from("appointments").select("status")
+          .gte("starts_at", monthStart.toISOString()).lte("starts_at", monthEnd.toISOString());
+        if (error) throw error;
         const rows = (data ?? []) as { status: string }[];
         const total = rows.filter((r) => r.status !== "cancelled").length;
         const attended = rows.filter((r) => r.status === "completed" || r.status === "confirmed").length;
-        setAttendanceRate(total > 0 ? Math.round((attended / total) * 100) : 0);
-      });
-
-    // consultas da semana (7d)
-    supabase.from("appointments")
-      .select("starts_at,status")
-      .gte("starts_at", weekStart.toISOString()).lte("starts_at", dayEnd.toISOString())
-      .neq("status", "cancelled")
-      .then(({ data }) => {
+        return total > 0 ? Math.round((attended / total) * 100) : 0;
+      },
+    },
+    week: {
+      queryKey: ["admin", "week", dayKey] as const,
+      staleTime,
+      queryFn: async () => {
+        const { data, error } = await supabase.from("appointments")
+          .select("starts_at,status")
+          .gte("starts_at", weekStart.toISOString()).lte("starts_at", dayEnd.toISOString())
+          .neq("status", "cancelled");
+        if (error) throw error;
         const rows = (data ?? []) as { starts_at: string }[];
         const buckets: { day: string; count: number }[] = [];
         for (let i = 6; i >= 0; i--) {
@@ -106,16 +133,18 @@ function Dashboard() {
           const diff = Math.floor((d.getTime() - weekStart.getTime()) / 86_400_000);
           if (diff >= 0 && diff < 7) buckets[diff].count += 1;
         });
-        setWeekData(buckets);
-      });
-
-    // receita x despesa (últimos 6 meses)
-    const sixStart = startOfMonth(subDays(now, 180));
-    supabase.from("transactions")
-      .select("kind,amount,paid_at,status")
-      .eq("status", "paid")
-      .gte("paid_at", sixStart.toISOString())
-      .then(({ data }) => {
+        return buckets;
+      },
+    },
+    trend: {
+      queryKey: ["admin", "trend6m", monthKey] as const,
+      staleTime,
+      queryFn: async () => {
+        const { data, error } = await supabase.from("transactions")
+          .select("kind,amount,paid_at,status")
+          .eq("status", "paid")
+          .gte("paid_at", sixStart.toISOString());
+        if (error) throw error;
         const rows = (data ?? []) as { kind: string; amount: number; paid_at: string }[];
         const buckets = new Map<string, { receita: number; despesa: number }>();
         for (let i = 5; i >= 0; i--) {
@@ -129,29 +158,59 @@ function Dashboard() {
           if (r.kind === "income") b.receita += Number(r.amount);
           else b.despesa += Number(r.amount);
         });
-        setMonthData(Array.from(buckets, ([month, v]) => ({ month, ...v })));
-      });
-
-    // notificações
-    supabase.from("notifications")
-      .select("*").is("read_at", null)
-      .order("created_at", { ascending: false }).limit(5)
-      .then(({ data }) => setNotifs((data ?? []) as Notif[]));
-
-    // aniversariantes (próximos 30 dias)
-    supabase.from("patients").select("id,name,birth_date").not("birth_date", "is", null)
-      .then(({ data }) => {
+        return Array.from(buckets, ([month, v]) => ({ month, ...v }));
+      },
+    },
+    notifs: {
+      queryKey: ["admin", "notifs"] as const,
+      staleTime: 30_000,
+      queryFn: async (): Promise<Notif[]> => {
+        const { data, error } = await supabase.from("notifications")
+          .select("*").is("read_at", null)
+          .order("created_at", { ascending: false }).limit(5);
+        if (error) throw error;
+        return (data ?? []) as Notif[];
+      },
+    },
+    birthdays: {
+      queryKey: ["admin", "birthdays", dayKey] as const,
+      staleTime: 5 * 60_000,
+      queryFn: async (): Promise<Patient[]> => {
+        const { data, error } = await supabase.from("patients")
+          .select("id,name,birth_date").not("birth_date", "is", null);
+        if (error) throw error;
         const rows = (data ?? []) as Patient[];
-        const in30 = rows.filter((p) => {
+        return rows.filter((p) => {
           if (!p.birth_date) return false;
           const b = new Date(p.birth_date);
           const ny = new Date(now.getFullYear(), b.getMonth(), b.getDate());
           const target = ny < dayStart ? new Date(now.getFullYear() + 1, b.getMonth(), b.getDate()) : ny;
           return target <= addDays(dayStart, 30);
         }).slice(0, 5);
-        setBirthdays(in30);
-      });
-  }, []);
+      },
+    },
+  } as const;
+}
+
+function Dashboard() {
+  // Uma única "âncora temporal" por mount evita janelas inconsistentes e
+  // race conditions entre múltiplos setState() como no padrão useEffect original.
+  const q = useMemo(() => dashboardQueries(new Date()), []);
+  const results = useQueries({
+    queries: [
+      q.today, q.next, q.patientsCount, q.monthlyRevenue, q.attendance,
+      q.week, q.trend, q.notifs, q.birthdays,
+    ],
+  });
+  const today = (results[0].data ?? []) as Appt[];
+  const nextAppt = (results[1].data ?? null) as Appt | null;
+  const patientsCount = (results[2].data ?? 0) as number;
+  const monthlyRevenue = (results[3].data ?? 0) as number;
+  const attendanceRate = (results[4].data ?? 0) as number;
+  const weekData = (results[5].data ?? []) as { day: string; count: number }[];
+  const monthData = (results[6].data ?? []) as { month: string; receita: number; despesa: number }[];
+  const notifs = (results[7].data ?? []) as Notif[];
+  const birthdays = (results[8].data ?? []) as Patient[];
 
   const sevBg = useMemo(() => ({
     danger: "bg-destructive/10 text-destructive",
