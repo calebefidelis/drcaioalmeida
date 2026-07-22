@@ -202,7 +202,7 @@ function Agendar() {
                   if (d < new Date(new Date().setHours(0, 0, 0, 0))) return true;
                   return !schedules.find((s) => s.weekday === d.getDay() && s.active);
                 }}
-                className="pointer-events-auto"
+                className="pointer-events-auto bg-card text-primary [&_button]:text-primary"
               />
             </Card>
           </section>
@@ -219,7 +219,17 @@ function Agendar() {
             ) : (
               <div className="grid grid-cols-4 gap-2">
                 {slots.map((t) => (
-                  <Button key={t} variant={time === t ? "default" : "outline"} size="sm" onClick={() => setTime(t)}>{t}</Button>
+                  <Button
+                    key={t}
+                    variant={time === t ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setTime(t)}
+                    className={cn(
+                      time !== t && "bg-card text-primary border-border hover:bg-secondary/10 hover:text-primary",
+                    )}
+                  >
+                    {t}
+                  </Button>
                 ))}
               </div>
             )}
