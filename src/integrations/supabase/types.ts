@@ -319,6 +319,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      sync_appointment_patient: {
+        Args: { _appointment_id: string }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin"

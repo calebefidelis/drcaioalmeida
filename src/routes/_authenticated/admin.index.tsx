@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,10 +13,10 @@ import { LineChart, Line, ResponsiveContainer, XAxis, YAxis, Tooltip, BarChart, 
 
 export const Route = createFileRoute("/_authenticated/admin/")({
   component: Dashboard,
-  errorComponent: ({ error, reset }) => (
+  errorComponent: ({ error, reset }: ErrorComponentProps) => (
     <div className="p-6 text-sm text-destructive">
       <p className="font-semibold">Falha ao carregar o painel.</p>
-      <p className="mt-1 text-xs opacity-80">{error.message}</p>
+      <p className="mt-1 text-xs opacity-80">{error instanceof Error ? error.message : "Erro inesperado."}</p>
       <button onClick={reset} className="mt-3 rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground">Tentar novamente</button>
     </div>
   ),

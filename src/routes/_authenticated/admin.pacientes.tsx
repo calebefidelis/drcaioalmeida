@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -30,18 +31,20 @@ type Patient = {
 const emptyForm = { name: "", email: "", phone: "", birth_date: "", gender: "" as "" | Patient["gender"], notes: "" };
 
 function PacientesPage() {
-  const [rows, setRows] = useState<Patient[]>([]);
+  const queryClient = useQueryClient();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Patient | null>(null);
   const [form, setForm] = useState(emptyForm);
-
-  const load = async () => {
-    const { data, error } = await supabase.from("patients").select("*").order("name");
-    if (error) return toast.error(error.message);
-    setRows((data ?? []) as Patient[]);
-  };
-  useEffect(() => { void load(); }, []);
+  const { data: rows = [], error, isLoading, isFetching, refetch } = useQuery({
+    queryKey: ["admin", "patients", "list"],
+    queryFn: async (): Promise<Patient[]> => {
+      const { data, error: loadError } = await supabase.from("patients").select("*").order("name");
+      if (loadError) throw loadError;
+      return (data ?? []) as Patient[];
+    },
+    refetchOnWindowFocus: true,
+  });
 
   const openNew = () => { setEditing(null); setForm(emptyForm); setOpen(true); };
   const openEdit = (p: Patient) => {
@@ -73,7 +76,10 @@ function PacientesPage() {
     if (res.error) return toast.error(res.error.message);
     toast.success(editing ? "Paciente atualizado" : "Paciente criado");
     setOpen(false);
-    void load();
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["admin", "patients"] }),
+      queryClient.invalidateQueries({ queryKey: ["admin", "birthdays"] }),
+    ]);
   };
 
   const filtered = rows.filter((r) => {
@@ -149,7 +155,17 @@ function PacientesPage() {
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input placeholder="Buscar por nome, telefone ou email" className="pl-9" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
-        {filtered.length === 0 ? (
+        {isFetching && !isLoading ? (
+          <p className="mb-3 text-right text-xs text-muted-foreground">Atualizando lista…</p>
+        ) : null}
+        {isLoading ? (
+          <p className="py-8 text-center text-sm text-muted-foreground">Carregando pacientes…</p>
+        ) : error ? (
+          <div className="py-8 text-center">
+            <p className="text-sm text-destructive">Não foi possível carregar os pacientes.</p>
+            <Button variant="outline" className="mt-3" onClick={() => void refetch()}>Tentar novamente</Button>
+          </div>
+        ) : filtered.length === 0 ? (
           <p className="py-8 text-center text-sm text-muted-foreground">Nenhum paciente encontrado.</p>
         ) : (
           <ul className="divide-y divide-border">

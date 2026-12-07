@@ -15,6 +15,13 @@
       "when": 1796682414278,
       "tag": "0001_document_and_verify_public_booking_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796683138282,
+      "tag": "0002_sync_appointment_patients",
+      "breakpoints": true
     }
   ]
 }
