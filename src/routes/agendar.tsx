@@ -110,7 +110,10 @@ function Agendar() {
     const [hh, mm] = time.split(":").map(Number);
     const starts = new Date(date); starts.setHours(hh, mm, 0, 0);
     const ends = new Date(starts.getTime() + service.duration_minutes * 60000);
-    const { data, error } = await supabase.from("appointments").insert({
+    // Public users may create a booking but cannot read private appointment rows.
+    const appointmentId = crypto.randomUUID();
+    const { error } = await supabase.from("appointments").insert({
+      id: appointmentId,
       service_id: service.id,
       service_name: service.name,
       patient_name: parsed.data.name,
@@ -120,21 +123,21 @@ function Agendar() {
       starts_at: starts.toISOString(),
       ends_at: ends.toISOString(),
       price_snapshot: service.price,
-    }).select("id").single();
+    });
     setSubmitting(false);
-    if (error || !data) {
+    if (error) {
       toast.error(error?.message ?? "Erro ao agendar");
       return;
     }
     try {
-      sessionStorage.setItem(`appt:${data.id}`, JSON.stringify({
+      sessionStorage.setItem(`appt:${appointmentId}`, JSON.stringify({
         service_name: service.name,
         patient_name: parsed.data.name,
         starts_at: starts.toISOString(),
         ends_at: ends.toISOString(),
       }));
     } catch {}
-    navigate({ to: "/agendamento/$id", params: { id: data.id } });
+    navigate({ to: "/agendamento/$id", params: { id: appointmentId } });
   };
 
   const canNext =
