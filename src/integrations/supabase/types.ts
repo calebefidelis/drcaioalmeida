@@ -14,6 +14,94 @@ export type Database = {
   }
   public: {
     Tables: {
+      appointment_summary_jobs: {
+        Row: {
+          appointment_id: string
+          created_at: string
+          deleted_at: string | null
+          dispatched_at: string | null
+          error_message: string | null
+          gateway_ids: Json | null
+          id: string
+          model: string | null
+          request_token: string
+          status: string
+          summary: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          appointment_id: string
+          created_at?: string
+          deleted_at?: string | null
+          dispatched_at?: string | null
+          error_message?: string | null
+          gateway_ids?: Json | null
+          id?: string
+          model?: string | null
+          request_token?: string
+          status?: string
+          summary?: string | null
+          updated_at?: string
+        }
+        Update: {
+          appointment_id?: string
+          created_at?: string
+          deleted_at?: string | null
+          dispatched_at?: string | null
+          error_message?: string | null
+          gateway_ids?: Json | null
+          id?: string
+          model?: string | null
+          request_token?: string
+          status?: string
+          summary?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointment_summary_jobs_appointment_id_fkey"
+            columns: ["appointment_id"]
+            isOneToOne: true
+            referencedRelation: "appointments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      appointment_summary_pipeline: {
+        Row: {
+          created_at: string
+          deleted_at: string | null
+          id: string
+          lease_token: string | null
+          lease_until: string | null
+          pause_reason: string | null
+          paused: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          deleted_at?: string | null
+          id: string
+          lease_token?: string | null
+          lease_until?: string | null
+          pause_reason?: string | null
+          paused?: boolean
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          lease_token?: string | null
+          lease_until?: string | null
+          pause_reason?: string | null
+          paused?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       appointments: {
         Row: {
           created_at: string
@@ -305,6 +393,45 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_appointment_summary: {
+        Args: { _id: string; _lease: string; _token: string }
+        Returns: {
+          appointment_id: string
+          created_at: string
+          deleted_at: string | null
+          dispatched_at: string | null
+          error_message: string | null
+          gateway_ids: Json | null
+          id: string
+          model: string | null
+          request_token: string
+          status: string
+          summary: string | null
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "appointment_summary_jobs"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      dispatch_appointment_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      finish_appointment_summary: {
+        Args: {
+          _error: string
+          _id: string
+          _ids: Json
+          _lease: string
+          _pause: string
+          _status: string
+          _summary: string
+        }
+        Returns: boolean
+      }
       get_busy_slots: {
         Args: { _from: string; _to: string }
         Returns: {

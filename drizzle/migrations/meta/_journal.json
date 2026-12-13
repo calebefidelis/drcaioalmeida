@@ -22,6 +22,13 @@
       "when": 1796683138282,
       "tag": "0002_sync_appointment_patients",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797180966480,
+      "tag": "0003_appointment_ai_summaries",
+      "breakpoints": true
     }
   ]
 }

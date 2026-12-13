@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
+import { AppointmentSummaries } from "@/components/AppointmentSummaries";
 import {
   CalendarDays, Users, DollarSign, TrendingUp, UserPlus, CalendarPlus,
   FileText, Wallet, Cake, Bell, Activity, User,
@@ -12,6 +13,15 @@ import { ptBR } from "date-fns/locale";
 import { LineChart, Line, ResponsiveContainer, XAxis, YAxis, Tooltip, BarChart, Bar, Legend, CartesianGrid } from "recharts";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
+  head: () => ({ meta: [
+    { title: "Agenda e resumos — Dr. Caio Almeida" },
+    { name: "description", content: "Painel administrativo com agenda, indicadores e resumos privados dos novos agendamentos do Consultório Dr. Caio Almeida." },
+    { property: "og:title", content: "Agenda e resumos — Dr. Caio Almeida" },
+    { property: "og:description", content: "Agenda e resumos privados para a equipe do Consultório Dr. Caio Almeida." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: Dashboard,
   errorComponent: ({ error, reset }: ErrorComponentProps) => (
     <div className="p-6 text-sm text-destructive">
@@ -227,6 +237,8 @@ function Dashboard() {
           <p className="text-sm text-muted-foreground">Aqui está o resumo do seu dia</p>
         </div>
       </header>
+
+      <AppointmentSummaries />
 
       <div className="grid gap-4 lg:grid-cols-4">
         {/* Coluna 1: Ações rápidas + Próximo paciente */}

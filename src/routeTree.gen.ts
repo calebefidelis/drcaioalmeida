@@ -23,6 +23,7 @@ import { Route as AuthenticatedAdminHorariosRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminMensagensRouteImport } from './routes/_authenticated/admin.mensagens'
 import { Route as AuthenticatedAdminPacientesRouteImport } from './routes/_authenticated/admin.pacientes'
 import { Route as AuthenticatedAdminServicosRouteImport } from './routes/_authenticated/admin.servicos'
+import { Route as ApiPublicAppointmentSummaryRouteImport } from './routes/api/public/appointment-summary'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +101,12 @@ const AuthenticatedAdminServicosRoute =
     path: '/servicos',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const ApiPublicAppointmentSummaryRoute =
+  ApiPublicAppointmentSummaryRouteImport.update({
+    id: '/api/public/appointment-summary',
+    path: '/api/public/appointment-summary',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
   '/admin/pacientes': typeof AuthenticatedAdminPacientesRoute
   '/admin/servicos': typeof AuthenticatedAdminServicosRoute
+  '/api/public/appointment-summary': typeof ApiPublicAppointmentSummaryRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -128,6 +136,7 @@ export interface FileRoutesByTo {
   '/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
   '/admin/pacientes': typeof AuthenticatedAdminPacientesRoute
   '/admin/servicos': typeof AuthenticatedAdminServicosRoute
+  '/api/public/appointment-summary': typeof ApiPublicAppointmentSummaryRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -145,6 +154,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
   '/_authenticated/admin/pacientes': typeof AuthenticatedAdminPacientesRoute
   '/_authenticated/admin/servicos': typeof AuthenticatedAdminServicosRoute
+  '/api/public/appointment-summary': typeof ApiPublicAppointmentSummaryRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/admin/mensagens'
     | '/admin/pacientes'
     | '/admin/servicos'
+    | '/api/public/appointment-summary'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
     | '/admin/mensagens'
     | '/admin/pacientes'
     | '/admin/servicos'
+    | '/api/public/appointment-summary'
     | '/admin'
   id:
     | '__root__'
@@ -192,6 +204,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/mensagens'
     | '/_authenticated/admin/pacientes'
     | '/_authenticated/admin/servicos'
+    | '/api/public/appointment-summary'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -201,6 +214,7 @@ export interface RootRouteChildren {
   AgendarRoute: typeof AgendarRoute
   AuthRoute: typeof AuthRoute
   AgendamentoIdRoute: typeof AgendamentoIdRoute
+  ApiPublicAppointmentSummaryRoute: typeof ApiPublicAppointmentSummaryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -303,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminServicosRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/api/public/appointment-summary': {
+      id: '/api/public/appointment-summary'
+      path: '/api/public/appointment-summary'
+      fullPath: '/api/public/appointment-summary'
+      preLoaderRoute: typeof ApiPublicAppointmentSummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -348,6 +369,7 @@ const rootRouteChildren: RootRouteChildren = {
   AgendarRoute: AgendarRoute,
   AuthRoute: AuthRoute,
   AgendamentoIdRoute: AgendamentoIdRoute,
+  ApiPublicAppointmentSummaryRoute: ApiPublicAppointmentSummaryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
