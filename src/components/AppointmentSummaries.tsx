@@ -46,7 +46,7 @@ export function AppointmentSummaries() {
         <h2 id="appointment-summaries-heading" className="flex items-center gap-2 text-xl font-semibold text-primary">
           <Sparkles className="h-5 w-5 text-secondary" /> Novos agendamentos
         </h2>
-        <Button variant="outline" disabled={mutation.isPending || query.isPending || query.isError}
+        <Button variant="outline" className="bg-card text-primary hover:bg-secondary/10 hover:text-primary" disabled={mutation.isPending || query.isPending || query.isError}
           onClick={() => mutation.mutate(paused)}>
           {mutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
           {mutation.isPending ? "Gerando resumo…" : paused ? "Retomar resumos" : "Gerar próximo resumo"}

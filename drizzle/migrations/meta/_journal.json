@@ -29,6 +29,13 @@
       "when": 1797180966480,
       "tag": "0003_appointment_ai_summaries",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797181087406,
+      "tag": "0004_summary_completion_nullable_values",
+      "breakpoints": true
     }
   ]
 }

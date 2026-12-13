@@ -28,7 +28,6 @@ export async function processAppointmentSummary(id: string, token: string) {
       instructions: summaryInstructions,
       input: [{ role: "user", content: bookingSummaryData(booking) }],
       reasoning: { effort: "low" },
-      store: false,
       text: { format: { type: "json_schema", name: "resumo_agendamento", strict: true,
         schema: { type: "object", properties: { resumo: { type: "string" } }, required: ["resumo"], additionalProperties: false },
       } },
@@ -68,8 +67,8 @@ export async function processAppointmentSummary(id: string, token: string) {
   }
   // Persist output and release the lease together; unknown outcomes are never replayed automatically.
   const { data: saved, error: saveError } = await supabaseAdmin.rpc("finish_appointment_summary", {
-    _id: job.id, _lease: lease, _status: status, _summary: summary,
-    _error: message, _pause: pause, _ids: ids,
+    _id: job.id, _lease: lease, _status: status, _summary: summary ?? "",
+    _error: message ?? "", _pause: pause ?? "", _ids: ids,
   });
   if (saveError || !saved) throw new Error("Não foi possível salvar o resultado do resumo.");
   return { status };
